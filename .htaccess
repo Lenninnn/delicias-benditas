@@ -1,0 +1,99 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 0. No interferir con el subdominio marketing.deliciasbenditas.com ni con /.well-known/ (AutoSSL / Let's Encrypt)
+    RewriteCond %{HTTP_HOST} ^marketing\.deliciasbenditas\.com$ [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/\.well-known/ [NC]
+    RewriteRule ^ - [L]
+
+    # 0a. Bloquear cualquier intento de ejecutar scripts subidos dentro de uploads/
+    RewriteRule ^uploads/.*\.(?:php|phtml|php\d|phar|cgi|pl|py|jsp|asp|aspx|sh|shtml)$ - [F,L,NC]
+
+    # 0b. Redirigir www.deliciasbenditas.com -> https://deliciasbenditas.com (un solo salto 301)
+    RewriteCond %{HTTP_HOST} ^www\.deliciasbenditas\.com$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule ^ https://deliciasbenditas.com%{REQUEST_URI} [R=301,L,NE]
+
+    # 0c. Forzar HTTPS en deliciasbenditas.com
+    RewriteCond %{HTTP_HOST} ^deliciasbenditas\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule ^ https://deliciasbenditas.com%{REQUEST_URI} [R=301,L,NE]
+
+    # 1. Redirigir /index, /index.html, /index.php o /index.htm a la carpeta limpia (/)
+    #    Solo en peticiones GET/HEAD; funciona tanto en la raíz como en subcarpetas.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME}.php -f [OR]
+    RewriteCond %{REQUEST_FILENAME}.html -f [OR]
+    RewriteCond %{REQUEST_FILENAME}.htm -f
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/+([^/\s?][^\s?]*?/)?index(?:\.(?:php|html?))?[\s?] [NC]
+    RewriteRule (?:^|/)index(?:\.(?:php|html?))?$ /%1 [R=301,L,NE,NC]
+
+    # 2. Redirigir URLs con .php, .html o .htm a su versión sin extensión
+    #    Solo en GET/HEAD para no romper formularios POST ni webhooks (como Wompi).
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/+([^/\s?][^\s?]*?)\.(?:php|html?)[\s?] [NC]
+    RewriteRule \.(?:php|html?)$ /%1 [R=301,L,NE,NC]
+
+    # 3. Acceso directo a Webmail corporativo (/elcorreo y /elcorreo/)
+    RewriteRule ^elcorreo/?$ https://cp210.webempresa.eu:2443/login/webmail/ [R=302,L,NC]
+
+    # 3b. Redirecciones SEO 301 desde URLs antiguas indexadas en Google (un solo salto)
+    RewriteRule ^Productos(?:/.*)?$ /productos [R=301,L,NE,QSA]
+    RewriteRule ^productos/congelados/?$ /productos?linea=congelados [R=301,L,NC,NE,QSA]
+    RewriteRule ^(?:productos/)?(?:listo-para-consumo|listos-para-el-consumo|listos|fritos)/?$ /productos?linea=fritos [R=301,L,NC,NE,QSA]
+    RewriteRule ^productos/hojaldrados/?$ /productos?linea=hojaldrados [R=301,L,NC,NE,QSA]
+    RewriteRule ^productos/(?:temporada|productos-de-temporada)/?$ /productos?linea=temporada [R=301,L,NC,NE,QSA]
+
+    RewriteRule ^categoria-producto/empanadas(?:/.*)?$ /productos?categoria=Empanadas [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/papas-rellenas(?:/.*)?$ /productos?categoria=Papas%20rellenas [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/pasteles-de-pollo(?:/.*)?$ /productos?categoria=Pasteles%20de%20pollo [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/arepas-de-huevo(?:/.*)?$ /productos?categoria=Arepas%20de%20huevo [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/hojaldrados(?:/.*)?$ /productos?linea=hojaldrados [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/cajas-navidenas(?:/.*)?$ /productos?categoria=Cajas%20navide%C3%B1as [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/congelados(?:/.*)?$ /productos?linea=congelados [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/(?:listo-para-consumo|listos-para-el-consumo|listos|fritos)(?:/.*)?$ /productos?linea=fritos [R=301,L,NC,NE,QSA]
+    RewriteRule ^categoria-producto/(?:temporada|productos-de-temporada)(?:/.*)?$ /productos?linea=temporada [R=301,L,NC,NE,QSA]
+
+    # Respaldo SEO para otras rutas antiguas indexadas de WordPress / WooCommerce
+    RewriteRule ^categoria-producto(?:/.*)?$ /productos [R=301,L,NC,NE,QSA]
+    RewriteRule ^producto(?:/.*)?$ /productos [R=301,L,NC,NE,QSA]
+    RewriteRule ^tienda(?:-procesos)?(?:/.*)?$ /productos [R=301,L,NC,NE,QSA]
+    RewriteRule ^quienes-somos(?:/.*)?$ /nosotros [R=301,L,NC,NE,QSA]
+    RewriteRule ^que-estamos-haciendo(?:/.*)?$ /experiencias [R=301,L,NC,NE,QSA]
+
+    # 4. Quitar barra final en URLs limpias que no sean directorios reales (/contacto/ -> /contacto)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/+([^/\s?][^\s?]*?)/+[\s?] [NC]
+    RewriteRule /$ /%1 [R=301,L,NE]
+
+    # 5. Si el archivo o carpeta física existe, abrirlo normalmente
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 6. Reescritura interna para URLs sin extensión (.php, .html, .htm)
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L,QSA]
+
+    RewriteCond %{REQUEST_FILENAME}.htm -f
+    RewriteRule ^(.+)$ $1.htm [L,QSA]
+</IfModule>
+
+# Bloquear acceso directo a archivos sensibles, respaldos, configuraciones y documentación
+<FilesMatch "(?:^\.(?!well-known)|\.(?:sql|md|log|ini|env|bak|json|sh|ya?ml)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

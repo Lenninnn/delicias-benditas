@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Delicias Benditas</title>
+<link rel="icon" href="images/favicon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vino: #801D3A;
+  --vino-dark: #801D3A;
+  --crema: #fff;
+  --crema-light: #fff;
+  --amarillo: #FFE278;
+  --texto: #801D3A;
+  --texto-suave: #801D3A;
+  --blanco: #fff;
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-body: 'Lato', sans-serif;
+  --transition: .32s cubic-bezier(.4,0,.2,1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); color: var(--texto); background: var(--crema-light); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+.container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+#navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3000;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 16px 34px rgba(128,29,58,.10);
+}
+.top-bar {
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255,226,120,.16), transparent 24%),
+    radial-gradient(circle at 84% 50%, rgba(255,226,120,.12), transparent 22%),
+    linear-gradient(90deg, var(--vino-dark) 0%, var(--vino) 45%, #801D3A 100%);
+  color: var(--crema-light);
+}
+.top-bar-inner {
+  width: min(1600px, calc(100% - 48px));
+  min-height: 56px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 28px;
+}
+.top-bar p {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  font-weight: 700;
+  color: rgba(255,255,255,.94);
+}
+.top-bar p::before,
+.top-bar p::after { content: '✣'; color: var(--amarillo); }
+.top-actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 12px; }
+.top-action-btn,
+.top-cart-btn {
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  background: transparent;
+  color: var(--crema-light);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+.top-cart-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--texto);
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 0%, var(--amarillo) 100%);
+  box-shadow: inset 0 0 0 1px rgba(128,29,58,.12), 0 12px 24px rgba(128,29,58,.18);
+}
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--vino);
+  color: var(--crema);
+  font-weight: 900;
+}
+.logo-row {
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-bottom: 1px solid rgba(128,29,58,.12);
+}
+.brand-center img {
+  height: 148px;
+  max-width: min(430px, 58vw);
+  object-fit: contain;
+  filter: drop-shadow(0 13px 18px rgba(128,29,58,.15));
+}
+.main-menu {
+  position: relative;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid rgba(128,29,58,.12);
+}
+.main-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 14px;
+  background: radial-gradient(circle at 12px 0, rgba(255,255,255,.98) 0 12px, transparent 12.5px) 0 0 / 24px 14px repeat-x;
+  filter: drop-shadow(0 13px 18px rgba(128,29,58,.15));
+}
+.main-menu-list { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 48px); }
+.main-menu-list a {
+  position: relative;
+  min-height: 70px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  color: #801D3A;
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+.main-menu-list a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FFE278, var(--amarillo));
+  transform: translateX(-50%);
+}
+.main-menu-list a:hover,
+.main-menu-list a.active { color: var(--vino); }
+.main-menu-list a:hover::after,
+.main-menu-list a.active::after { width: 62px; }
+.hamburger {
+  display: none;
+  position: absolute;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(128,29,58,.14);
+  border-radius: 12px;
+  background: rgba(128,29,58,.075);
+  cursor: pointer;
+}
+.hamburger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  background: var(--vino);
+}
+.hamburger span:nth-child(1) { top: 13px; }
+.hamburger span:nth-child(2) { top: 20px; }
+.hamburger span:nth-child(3) { top: 27px; }
+.hamburger.is-open span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3001;
+  background: rgba(128,29,58,.075);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mobile-menu-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.mobile-menu {
+  position: fixed;
+  top: 252px;
+  right: 18px;
+  z-index: 3002;
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100vh - 270px);
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid rgba(128,29,58,.14);
+  border-radius: 14px;
+  background: var(--blanco);
+  box-shadow: 0 26px 70px rgba(128,29,58,.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(.98);
+}
+.mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+.mobile-menu-inner { display: grid; gap: 6px; }
+.mobile-menu-link { display: grid; gap: 2px; min-height: 58px; padding: 10px 14px; border-radius: 10px; color: var(--texto); }
+.mobile-menu-link:hover { background: rgba(128,29,58,.08); color: var(--vino); }
+.mobile-menu-link strong { font-weight: 900; }
+.mobile-menu-link span { color: var(--texto-suave); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+
+.contact-hero {
+  padding: 296px 0 64px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,226,120,.35), transparent 28%),
+    linear-gradient(135deg, var(--crema-light) 0%, #fff 45%, var(--crema) 100%);
+}
+.page-hero-banner {
+  width: 100vw;
+  height: min(47.92vw, 720px);
+  min-height: 560px;
+  max-height: 720px;
+  margin: 0 0 72px calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--crema);
+  box-shadow: 0 20px 45px rgba(128,29,58,.14);
+}
+.page-hero-banner picture,
+.page-hero-banner img { display: block; width: 100%; height: 100%; }
+.page-hero-banner img { object-fit: cover; object-position: center; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: start;
+}
+.breadcrumb {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: var(--vino);
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.contact-title {
+  max-width: 720px;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.8vw, 4.9rem);
+  line-height: .92;
+  letter-spacing: .035em;
+  color: var(--vino);
+}
+.contact-title span { display: block; color: var(--vino); }
+.contact-text {
+  max-width: 650px;
+  margin-top: 22px;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.btn {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.btn-vino { background: var(--vino); color: var(--crema); box-shadow: 0 12px 28px rgba(128,29,58,.22); }
+.btn-outline { border: 2px solid rgba(128,29,58,.65); color: var(--vino); }
+.contact-card {
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(128,29,58,.14);
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 18px 44px rgba(128,29,58,.12);
+}
+.contact-item {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(128,29,58,.14);
+  background: rgba(255,255,255,.98);
+}
+.contact-item small {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--vino);
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.contact-item strong { display: block; color: var(--vino); font-size: 1.15rem; }
+.contact-item span { display: block; margin-top: 5px; color: var(--texto-suave); line-height: 1.55; }
+footer {
+  padding: 54px 0;
+  background: var(--vino-dark);
+  color: var(--crema);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(2, 1fr);
+  gap: 34px;
+}
+.footer-logo-main { font-family: var(--font-display); font-size: 2rem; letter-spacing: .08em; color: var(--crema); }
+.footer-logo-sub,
+.footer-desc,
+.footer-links a { color: rgba(255,226,120,.58); }
+.footer-desc { max-width: 340px; margin-top: 12px; line-height: 1.75; }
+.footer-col-title { margin-bottom: 14px; color: var(--amarillo); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.footer-links { display: grid; gap: 9px; }
+.footer-links a:hover { color: var(--amarillo); }
+
+@media(max-width: 920px) {
+  .top-bar-inner { width: min(100% - 24px, 1200px); grid-template-columns: minmax(0,1fr) auto; gap: 16px; }
+  .top-bar p { grid-column: 1; justify-content: flex-start; gap: 10px; font-size: .82rem; text-align: left; }
+  .top-bar p::after { content: none; }
+  .top-actions { grid-column: 2; }
+  .top-action-btn { display: none; }
+  .logo-row { min-height: 126px; }
+  .brand-center img { height: 118px; max-width: min(330px, 62vw); }
+  .main-menu { min-height: 60px; justify-content: flex-end; padding: 0 18px; }
+  .main-menu-list { display: none; }
+  .hamburger { display: inline-flex; }
+  .contact-grid,
+  .footer-grid { grid-template-columns: 1fr; }
+  .contact-hero { padding: 256px 0 54px; }
+}
+@media(max-width: 640px) {
+  .container { width: min(100% - 32px, 1200px); }
+  .top-bar-inner { width: 100%; display: flex; flex-direction: column; gap: 0; }
+  .top-bar p { width: 100%; justify-content: center; text-align: center; padding: 9px 14px; line-height: 1.35; }
+  .top-bar p::before { content: none; }
+  .top-actions { width: 100%; justify-content: center; padding: 0 14px 8px; }
+  .top-cart-btn { min-width: 164px; justify-content: center; min-height: 40px; }
+  .logo-row { min-height: 108px; }
+  .brand-center img { height: 102px; max-width: min(285px, 72vw); }
+  .mobile-menu { top: 286px; right: 10px; left: 10px; width: auto; max-height: calc(100vh - 306px); }
+  .contact-hero { padding: 236px 0 50px; }
+  .page-hero-banner { height: 560px; min-height: 560px; max-height: none; margin-bottom: 48px; }
+  .contact-actions { display: grid; }
+  .btn { width: 100%; }
+}
+</style>
+<link rel="stylesheet" href="header-compact.css?v=sgs-wa-1">
+<link rel="stylesheet" href="hero.css">
+<script src="./java/header-compact.js?v=sgs-wa-1" defer></script>
+</head>
+
+<body>
+<header id="navbar">
+  <div class="logo-row">
+    <a href="./" class="brand-center"><img src="images/delicias-benditas-logo-500.png" alt="Delicias Benditas"></a>
+  </div>
+  <nav class="main-menu" aria-label="Menú principal">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="main-menu-list">
+      <li><a href="./">Inicio</a></li>
+      <li><a href="nosotros">Nosotros</a></li>
+      <li><a href="productos">Productos</a></li>
+      <li><a href="consejos">Consejos</a></li>
+      <li><a href="experiencias">Experiencias</a></li>
+      <li><a href="contacto" class="active">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="mobile-menu-backdrop" data-mobile-menu-backdrop></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <div class="mobile-menu-inner">
+    <a class="mobile-menu-link" href="./"><strong>Inicio</strong><span>Volver al inicio</span></a>
+    <a class="mobile-menu-link" href="nosotros"><strong>Nosotros</strong><span>Conoce nuestra historia</span></a>
+    <a class="mobile-menu-link" href="productos"><strong>Productos</strong><span>Catálogo completo</span></a>
+    <a class="mobile-menu-link" href="consejos"><strong>Consejos</strong><span>Consejos del cura</span></a>
+    <a class="mobile-menu-link" href="experiencias"><strong>Experiencias</strong><span>Galería y redes</span></a>
+    <a class="mobile-menu-link" href="contacto"><strong>Contacto</strong><span>WhatsApp y ubicación</span></a>
+  </div>
+</nav>
+
+<main>
+  <section class="contact-hero">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <a href="./" class="breadcrumb">Inicio / Contacto</a>
+          <h1 class="contact-title">Hablemos de <span>tu pedido</span></h1>
+          <p class="contact-text">Estamos listos para ayudarte con catálogo, pedidos para tu hogar, eventos o negocios, entregas, horarios y referencias disponibles. Escríbenos y te respondemos por el canal más directo.</p>
+          <div class="contact-actions">
+            <a href="https://wa.me/573046180514?text=Hola,%20quiero%20informaci%C3%B3n%20de%20Delicias%20Benditas" class="btn btn-vino">WhatsApp</a>
+            <a href="productos" class="btn btn-outline">Ver catálogo</a>
+          </div>
+        </div>
+
+        <aside class="contact-card">
+          <div class="contact-item">
+            <small>WhatsApp</small>
+            <strong>304 618 0514</strong>
+            <span>Pedidos, cotizaciones y atención comercial.</span>
+          </div>
+          <div class="contact-item">
+            <small>Teléfono fijo</small>
+            <strong>444-5046</strong>
+            <span>Atención para clientes y negocios.</span>
+          </div>
+          <div class="contact-item">
+            <small>Dirección</small>
+            <strong>Carrera 47 # 48 65 INT 803</strong>
+            <span>Medellín, Antioquia.</span>
+          </div>
+          <div class="contact-item">
+            <small>Horario</small>
+            <strong>Lunes a viernes 7am - 5pm</strong>
+            <span>Sábados 7am - 12m.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-main">Delicias Benditas</div>
+        <div class="footer-logo-sub">Distribución & Sabor · Medellín</div>
+        <p class="footer-desc">Fritos, congelados y hojaldrados artesanales para negocios y hogares. Tradición, calidad y frescura desde Medellín.</p>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Navegación</h3>
+        <ul class="footer-links">
+          <li><a href="./">Inicio</a></li>
+          <li><a href="nosotros">Nosotros</a></li>
+          <li><a href="productos">Productos</a></li>
+          <li><a href="consejos">Consejos</a></li>
+          <li><a href="experiencias">Experiencias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Contacto</h3>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/573046180514">WhatsApp</a></li>
+          <li><a href="productos">Catálogo</a></li>
+          <li><a href="contacto">Datos de contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const backdrop = document.querySelector('[data-mobile-menu-backdrop]');
+const setMenu = (open) => {
+  mobileMenu.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  hamburgerBtn.classList.toggle('is-open', open);
+  hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+hamburgerBtn?.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+backdrop?.addEventListener('click', () => setMenu(false));
+document.querySelectorAll('.mobile-menu-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* ===========================
+   HERO COMPARTIDO: foto + texto real
+   Se usa en inicio, nosotros, contacto, consejos, experiencias y productos.
+   .hero-brand llena a su contenedor (que debe ser position:relative con alto fijo).
+=========================== */
+.hero-brand {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  --copy-end: calc(clamp(24px, 6vw, 110px) + min(46%, 560px));
+}
+
+.hero-brand > img.hero-brand-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% center;
+}
+
+/* Blanco sólido hasta donde termina el texto; desde ahí el degradado corto abre la foto */
+.hero-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, #fff var(--copy-end), rgba(255,255,255,0) calc(var(--copy-end) + 12%));
+}
+
+.hero-brand .hero-copy {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 6vw, 110px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46%, 560px);
+  color: #801D3A;
+}
+
+.hero-brand .hero-title {
+  margin: 0;
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6.6rem);
+  line-height: .92;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #801D3A;
+}
+.hero-brand .hero-title span { display: block; color: #E8A317; }
+
+.hero-brand .hero-lead {
+  margin: clamp(14px, 2vw, 26px) 0 0;
+  padding-top: clamp(14px, 2vw, 22px);
+  border-top: 2px solid rgba(232,163,23,.55);
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: #801D3A;
+}
+
+.hero-brand .hero-text {
+  margin: 12px 0 0;
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: clamp(.88rem, 1.2vw, 1.05rem);
+  line-height: 1.55;
+  color: #801D3A;
+}
+.hero-brand .hero-text strong { font-weight: 900; }
+
+/* ===========================
+   MISMO TAMAÑO Y POSICIÓN QUE EL INICIO EN TODAS LAS PÁGINAS
+   (réplica de las reglas de #hero / .hero-carousel de index.html)
+=========================== */
+.page-hero-banner:has(> .hero-brand),
+.hero-store {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: min(47.92vw, calc(100svh - 292px));
+  min-height: 420px;
+  max-height: 720px;
+  overflow: visible;
+  background: #fff;
+  box-shadow: none;
+}
+/* productos mide su navbar en vivo (--store-nav-offset). Este margen compensa para que
+   offset + margen = la distancia fija del inicio, sin saltos al cargar ni al compactar el navbar. */
+.hero-store {
+  margin-top: calc(292px - var(--store-nav-offset, 292px));
+  margin-bottom: clamp(20px, 3vw, 40px);
+  transition: margin-top .28s ease;
+}
+
+/* Franja blanca entre el navbar y el hero (igual que el inicio) */
+.page-hero-banner:has(> .hero-brand)::before,
+.hero-store::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 320px;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* Distancia al navbar igual al inicio */
+section:has(> .page-hero-banner > .hero-brand) { padding-top: 292px; }
+
+@media (max-width: 960px) {
+  .page-hero-banner:has(> .hero-brand),
+  .hero-store {
+    height: min(50vw, calc(100svh - 260px));
+    min-height: 430px;
+    max-height: 640px;
+  }
+  section:has(> .page-hero-banner > .hero-brand) { padding-top: 260px; }
+  .hero-store { margin-top: calc(260px - var(--store-nav-offset, 260px)); }
+}
+
+@media (max-width: 768px) {
+  .hero-brand > img.hero-brand-img { width: 100%; object-position: 70% center; }
+  .hero-brand::after {
+    background: linear-gradient(180deg, #fff 0%, #fff 34%, rgba(255,255,255,0) 62%);
+  }
+  .hero-brand .hero-copy {
+    left: 20px;
+    right: 20px;
+    top: 22px;
+    width: auto;
+    transform: none;
+  }
+  .hero-brand .hero-title { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .hero-brand .hero-title span { display: inline; }
+  .hero-brand .hero-lead { font-size: 1.05rem; }
+  .hero-brand .hero-text { font-size: .85rem; }
+  .page-hero-banner:has(> .hero-brand),
+  .hero-store { height: 560px; min-height: 560px; max-height: none; }
+  section:has(> .page-hero-banner > .hero-brand) { padding-top: 252px; }
+  .hero-store { margin-top: calc(252px - var(--store-nav-offset, 252px)); }
+}
+
+@media (max-width: 520px) {
+  .page-hero-banner:has(> .hero-brand),
+  .hero-store { height: 520px; min-height: 520px; }
+  section:has(> .page-hero-banner > .hero-brand) { padding-top: 246px; }
+  .hero-store { margin-top: calc(246px - var(--store-nav-offset, 246px)); }
+}
+
+@media (max-width: 380px) {
+  .page-hero-banner:has(> .hero-brand),
+  .hero-store { height: 480px; min-height: 480px; }
+}

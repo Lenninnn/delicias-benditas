@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /pagos/
+Disallow: /login/
+
+Sitemap: https://deliciasbenditas.com/sitemap.xml

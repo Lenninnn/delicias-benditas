@@ -1,0 +1,36 @@
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.claude/
+
+# Credenciales, entornos y logs (NUNCA subir a Git)
+delicias-env.php
+.env
+.env.*
+*.log
+error_log
+
+# Carpeta de empaquetado local (se conserva build/delicias-env.example.php)
+build/delicias-benditas-public_html/
+build/*.zip
+
+# Archivos subidos por usuarios en producción (se conserva uploads/.htaccess)
+uploads/experiencias/*
+
+# Scripts locales descartados
+crear-hash.php
+procesar_reserva.php
+
+# Borradores crudos pesados no usados en el sitio
+images/producto1.jpg
+images/productos/empanada-de-coctel.jpg
+images/arepa-huevo-empaque.jpg
+images/empanada-iglesia-empaque.jpg
+images/empanada-papa-empaque.jpg
+images/empanadas-carne-empaque.jpg
+images/pastel-pollo-empaque.jpg
+images/prueba-hero-compr.png
+images/prueba-hero-responsive.png
+images/sabor-tradicion-banner.png
+images/empanada.png
+images/1x/

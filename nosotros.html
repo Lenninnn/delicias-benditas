@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros | Delicias Benditas</title>
+<link rel="icon" href="images/favicon.webp" type="image/webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --vino: #801D3A;
+  --vino-dark: #801D3A;
+  --vino-light: #801D3A;
+  --crema: #fff;
+  --crema-dark: #fff;
+  --crema-light: #fff;
+  --amarillo: #FFE278;
+  --amarillo-d: #FFE278;
+  --texto: #801D3A;
+  --texto-mid: #801D3A;
+  --texto-suave: #801D3A;
+  --blanco: #fff;
+
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-body: 'Lato', sans-serif;
+  --transition: .32s cubic-bezier(.4,0,.2,1);
+  --sombra-sm: 0 2px 14px rgba(128,29,58,.10);
+  --sombra-md: 0 6px 32px rgba(128,29,58,.16);
+  --sombra-lg: 0 14px 60px rgba(128,29,58,.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--texto);
+  background: var(--crema-light);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vino);
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  color: var(--vino);
+  line-height: .95;
+  letter-spacing: .045em;
+}
+
+.section-title span {
+  color: var(--vino);
+}
+
+.section-subtitle {
+  max-width: 620px;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 30px;
+  border-radius: 6px;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-vino {
+  background: var(--vino);
+  color: var(--crema);
+  box-shadow: 0 12px 28px rgba(128,29,58,.22);
+}
+
+.btn-vino:hover {
+  background: var(--vino-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--vino);
+  border: 2px solid rgba(128,29,58,.65);
+}
+
+.btn-outline:hover {
+  background: var(--vino);
+  color: var(--crema);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3000;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 16px 34px rgba(128,29,58,.10);
+}
+
+.top-bar {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255,226,120,.16), transparent 24%),
+    radial-gradient(circle at 84% 50%, rgba(255,226,120,.12), transparent 22%),
+    linear-gradient(90deg, var(--vino-dark) 0%, var(--vino) 45%, #801D3A 100%);
+  color: var(--crema-light);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.top-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .15;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,226,120,.42) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.top-bar-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1600px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.top-bar p {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.94);
+}
+
+.top-bar p::before,
+.top-bar p::after {
+  content: '✣';
+  color: var(--amarillo);
+  font-size: 1rem;
+}
+
+.top-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-action-btn,
+.top-cart-btn {
+  border: none;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.top-action-btn {
+  background: transparent;
+  color: var(--crema-light);
+}
+
+.top-action-btn:hover {
+  background: rgba(255,255,255,.10);
+}
+
+.top-cart-btn {
+  background: linear-gradient(180deg, #fff 0%, var(--amarillo) 100%);
+  color: var(--texto);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  box-shadow: 0 12px 24px rgba(128,29,58,.18);
+}
+
+.cart-badge {
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vino);
+  color: var(--crema);
+  border-radius: 999px;
+  font-size: .86rem;
+  font-weight: 900;
+}
+
+.logo-row {
+  position: relative;
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255,226,120,.22), transparent 26%),
+    linear-gradient(180deg, #fff 0%, #fff 100%);
+  border-bottom: 1px solid rgba(128,29,58,.10);
+}
+
+.logo-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .18;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(128,29,58,.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.brand-center {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+}
+
+.brand-center img {
+  width: auto;
+  height: 148px;
+  max-width: min(430px, 58vw);
+  object-fit: contain;
+  filter: none;
+}
+
+.main-menu {
+  position: relative;
+  z-index: 20;
+  min-height: 70px;
+  background: rgba(255,255,255,.98);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(128,29,58,.12);
+  box-shadow: 0 12px 28px rgba(128,29,58,.10);
+}
+
+.main-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 14px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 0, rgba(255,255,255,.98) 0 12px, transparent 12.5px) 0 0 / 24px 14px repeat-x;
+  filter: none;
+}
+
+.main-menu-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 4vw, 48px);
+}
+
+.main-menu-list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 70px;
+  padding: 0 10px;
+  color: #801D3A;
+  font-size: 1.08rem;
+  font-weight: 900;
+  transition: var(--transition);
+}
+
+.main-menu-list a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--amarillo-d), var(--amarillo));
+  border-radius: 999px;
+  transform: translateX(-50%);
+  transition: var(--transition);
+}
+
+.main-menu-list a:hover,
+.main-menu-list a.active {
+  color: var(--vino);
+}
+
+.main-menu-list a:hover::after,
+.main-menu-list a.active::after {
+  width: 62px;
+}
+
+.hamburger {
+  display: none;
+  position: absolute;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+  padding: 0;
+  background: rgba(128,29,58,.075);
+  border: 1px solid rgba(128,29,58,.16);
+  border-radius: 12px;
+  z-index: 3100;
+}
+
+.hamburger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  background: var(--vino);
+  border-radius: 2px;
+  transition: .24s ease;
+}
+
+.hamburger span:nth-child(1) { top: 13px; }
+.hamburger span:nth-child(2) { top: 21px; }
+.hamburger span:nth-child(3) { top: 29px; }
+
+.hamburger.is-open {
+  background: var(--vino);
+}
+
+.hamburger.is-open span {
+  background: var(--amarillo);
+}
+
+.hamburger.is-open span:nth-child(1) {
+  top: 22px;
+  transform: rotate(45deg);
+}
+
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.is-open span:nth-child(3) {
+  top: 22px;
+  transform: rotate(-45deg);
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(128,29,58,.36);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: .24s ease;
+}
+
+.mobile-menu-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 286px;
+  right: 18px;
+  z-index: 2600;
+  width: min(420px, calc(100vw - 36px));
+  max-height: calc(100vh - 310px);
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--blanco);
+  border: 1px solid rgba(128,29,58,.14);
+  border-radius: 14px;
+  box-shadow: 0 26px 70px rgba(128,29,58,.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(.98);
+  transform-origin: top right;
+  transition: .24s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-menu-inner {
+  display: grid;
+  gap: 18px;
+}
+
+.mobile-menu-link {
+  display: grid;
+  gap: 3px;
+  padding: 4px 0;
+  color: var(--texto);
+}
+
+.mobile-menu-link strong {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.mobile-menu-link span {
+  color: var(--texto-suave);
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   PAGE HERO
+=========================== */
+.about-page-hero {
+  position: relative;
+  padding: 296px 0 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,226,120,.35), transparent 28%),
+    linear-gradient(135deg, var(--crema-light) 0%, #fff 45%, var(--crema) 100%);
+}
+
+.about-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .14;
+  background-image: radial-gradient(circle, rgba(128,29,58,.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.about-page-hero::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -130px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(128,29,58,.07);
+}
+
+.page-hero-banner {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: min(47.92vw, 720px);
+  min-height: 560px;
+  max-height: 720px;
+  margin: 0 0 76px calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--crema);
+  box-shadow: 0 20px 45px #801D3A;
+}
+
+.page-hero-banner picture,
+.page-hero-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-hero-banner img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--vino);
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.about-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.8vw, 4.9rem);
+  color: var(--vino);
+  line-height: .92;
+  letter-spacing: .035em;
+  margin-bottom: 16px;
+}
+
+.about-hero-title span {
+  display: block;
+  color: var(--vino);
+}
+
+.about-hero-text {
+  max-width: 620px;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-hero-card {
+  position: relative;
+  padding: 18px;
+  border-radius: 28px;
+  background: var(--blanco);
+  border: 1px solid rgba(128,29,58,.12);
+  box-shadow: var(--sombra-lg);
+  transform: rotate(-2deg);
+}
+
+.about-hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed rgba(128,29,58,.16);
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.about-hero-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.about-stamp {
+  position: absolute;
+  left: -18px;
+  bottom: -18px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--vino);
+  color: var(--amarillo);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  padding-top: 8px; /* compensa el interlineado del número para centrarlo ópticamente */
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.7rem;
+  line-height: .8;
+  letter-spacing: .04em;
+  border: 5px solid var(--crema);
+  box-shadow: 0 20px 40px rgba(128,29,58,.25);
+}
+
+.about-stamp small {
+  display: block;
+  max-width: 82px;
+  margin: 8px auto 0;
+  color: var(--crema);
+  font-family: var(--font-body);
+  font-size: .5rem;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ===========================
+   STORY
+=========================== */
+.story-section {
+  padding: 100px 0;
+  background: var(--blanco);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.story-note {
+  position: sticky;
+  top: 340px;
+  padding: 32px;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255,226,120,.30), transparent 55%),
+    var(--crema-light);
+  border: 1px solid rgba(128,29,58,.10);
+  box-shadow: var(--sombra-md);
+}
+
+.story-note h2 {
+  font-family: var(--font-display);
+  color: var(--vino);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: .95;
+  letter-spacing: .04em;
+  margin-bottom: 16px;
+}
+
+.story-note p {
+  color: var(--texto-suave);
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.story-content {
+  display: grid;
+  gap: 24px;
+}
+
+.story-block {
+  position: relative;
+  padding: 30px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(128,29,58,.10);
+  box-shadow: 0 10px 28px rgba(128,29,58,.07);
+}
+
+.story-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 30px;
+  bottom: 30px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--amarillo-d);
+}
+
+.story-block h3 {
+  font-family: var(--font-display);
+  color: var(--vino);
+  font-size: 1.55rem;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+
+.story-block p {
+  color: var(--texto-suave);
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+/* ===========================
+   VALUES
+=========================== */
+.values-section {
+  padding: 100px 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,226,120,.18), transparent 26%),
+    var(--crema-light);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 44px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.value-card {
+  min-height: 260px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--blanco);
+  border: 1px solid rgba(128,29,58,.10);
+  box-shadow: var(--sombra-sm);
+  transition: var(--transition);
+}
+
+.value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-lg);
+}
+
+.value-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  background: rgba(255,226,120,.55);
+  font-size: 1.75rem;
+}
+
+.value-card h3 {
+  font-family: var(--font-display);
+  color: var(--vino);
+  font-size: 1.45rem;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+
+.value-card p {
+  color: var(--texto-suave);
+  line-height: 1.7;
+  font-size: .9rem;
+  font-weight: 300;
+}
+
+/* ===========================
+   PROCESS
+=========================== */
+.process-section {
+  position: relative;
+  padding: 100px 0;
+  background: var(--vino);
+  overflow: hidden;
+}
+
+.process-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .08;
+  background-image: radial-gradient(circle, var(--crema) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.process-section .section-label,
+.process-section .section-title,
+.process-section .section-subtitle {
+  position: relative;
+  z-index: 2;
+}
+
+.process-section .section-label {
+  color: var(--amarillo);
+}
+
+.process-section .section-title {
+  color: var(--crema);
+}
+
+.process-section .section-title span {
+  color: var(--amarillo);
+}
+
+.process-section .section-subtitle {
+  color: rgba(255,226,120,.68);
+}
+
+.process-grid {
+  position: relative;
+  z-index: 2;
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.process-card {
+  padding: 30px;
+  border-radius: 24px;
+  background: rgba(255,226,120,.07);
+  border: 1px solid rgba(255,226,120,.12);
+  box-shadow: 0 18px 44px rgba(128,29,58,.12);
+}
+
+.process-number {
+  font-family: var(--font-display);
+  color: var(--amarillo);
+  font-size: 3.8rem;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.process-card h3 {
+  font-family: var(--font-display);
+  color: var(--crema);
+  font-size: 1.4rem;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  color: rgba(255,226,120,.66);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ===========================
+   GALLERY
+=========================== */
+.gallery-section {
+  padding: 100px 0;
+  background: var(--blanco);
+}
+
+.gallery-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr .8fr;
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  border-radius: 24px;
+  background: var(--crema);
+  border: 1px solid rgba(128,29,58,.10);
+  box-shadow: var(--sombra-sm);
+}
+
+.gallery-item.big {
+  grid-row: span 2;
+  min-height: 540px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(128,29,58,.38));
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2;
+  color: var(--crema-light);
+}
+
+.gallery-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: .06em;
+}
+
+.gallery-caption span {
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--amarillo);
+}
+
+/* ===========================
+   CTA
+=========================== */
+.about-cta {
+  padding: 90px 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,226,120,.30), transparent 30%),
+    var(--crema);
+  text-align: center;
+  border-top: 3px solid var(--amarillo);
+  border-bottom: 3px solid var(--amarillo);
+}
+
+.about-cta h2 {
+  max-width: 850px;
+  margin: 0 auto 16px;
+  font-family: var(--font-display);
+  color: var(--vino);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: .95;
+  letter-spacing: .05em;
+}
+
+.about-cta p {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  color: var(--texto-suave);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.about-cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+#footer {
+  background: var(--vino-dark);
+  color: rgba(255,226,120,.6);
+  padding: 68px 0 0;
+  border-top: 3px solid var(--amarillo);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 42px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,226,120,.10);
+}
+
+.footer-logo-main {
+  font-family: var(--font-display);
+  color: var(--crema);
+  font-size: 1.8rem;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+
+.footer-logo-sub {
+  color: rgba(255,226,120,.55);
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-desc {
+  max-width: 280px;
+  color: rgba(255,226,120,.48);
+  font-size: .88rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  color: var(--crema);
+  font-size: 1rem;
+  letter-spacing: .1em;
+  padding-bottom: 11px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255,226,120,.12);
+}
+
+.footer-links {
+  display: grid;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: rgba(255,226,120,.48);
+  font-size: .86rem;
+  font-weight: 300;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--amarillo);
+  padding-left: 4px;
+}
+
+.footer-contact-item {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.footer-contact-item small {
+  color: rgba(255,226,120,.55);
+  font-size: .66rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.footer-contact-item span {
+  color: rgba(255,226,120,.68);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: rgba(255,226,120,.34);
+  font-size: .8rem;
+}
+
+/* ===========================
+   REVEAL
+=========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width: 1020px) {
+  .about-hero-grid,
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-note {
+    position: relative;
+    top: auto;
+  }
+
+  .values-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-item.big {
+    grid-column: span 2;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 920px) {
+  .top-bar-inner {
+    width: min(100% - 24px, 1200px);
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 16px;
+  }
+
+  .top-bar p {
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: .82rem;
+    text-align: left;
+  }
+
+  .top-bar p::after {
+    content: none;
+  }
+
+  .top-actions {
+    grid-column: 2;
+  }
+
+  .top-action-btn {
+    display: none;
+  }
+
+  .logo-row {
+    min-height: 126px;
+  }
+
+  .brand-center img {
+    height: 118px;
+    max-width: min(330px, 62vw);
+  }
+
+  .main-menu {
+    min-height: 60px;
+    justify-content: flex-end;
+    padding: 0 18px;
+  }
+
+  .main-menu-list {
+    display: none;
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .about-page-hero {
+    padding: 256px 0 48px;
+  }
+}
+
+@media(max-width: 640px) {
+  .container {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .top-bar-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .top-bar p {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 9px 14px;
+    line-height: 1.35;
+  }
+
+  .top-bar p::before {
+    content: none;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: center;
+    padding: 0 14px 8px;
+  }
+
+  .top-cart-btn {
+    min-width: 164px;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  .logo-row {
+    min-height: 108px;
+  }
+
+  .brand-center img {
+    height: 102px;
+    max-width: min(285px, 72vw);
+  }
+
+  .mobile-menu {
+    top: 286px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - 306px);
+  }
+
+  .about-page-hero {
+    padding: 236px 0 44px;
+  }
+
+  .page-hero-banner {
+    height: 560px;
+    min-height: 560px;
+    max-height: none;
+    margin-bottom: 48px;
+  }
+
+  .about-hero-card {
+    transform: none;
+  }
+
+  .about-stamp {
+    width: 110px;
+    height: 110px;
+    font-size: 2.2rem;
+    left: 12px;
+    bottom: -28px;
+  }
+
+  .section-head {
+    display: grid;
+  }
+
+  .values-grid,
+  .process-grid,
+  .gallery-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item.big {
+    grid-column: auto;
+    min-height: 320px;
+  }
+
+  .gallery-item {
+    min-height: 280px;
+  }
+
+  .about-hero-actions,
+  .about-cta-actions {
+    display: grid;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media(max-width: 390px) {
+  .mobile-menu {
+    top: 278px;
+  }
+
+  .about-page-hero {
+    padding-top: 230px;
+  }
+
+  .page-hero-banner {
+    height: 480px;
+    min-height: 480px;
+  }
+
+  .about-hero-title {
+    font-size: 3.1rem;
+  }
+}
+</style>
+<link rel="stylesheet" href="header-compact.css?v=certs-1">
+<link rel="stylesheet" href="hero.css">
+<script src="./java/header-compact.js?v=certs-1" defer></script>
+</head>
+
+<body>
+
+<header id="navbar" class="site-header">
+  <div class="logo-row">
+    <a href="./" class="brand-center">
+      <img src="images/delicias-benditas-logo-500.png" alt="Delicias Benditas">
+    </a>
+  </div>
+
+  <nav class="main-menu" aria-label="Menú principal">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="main-menu-list">
+      <li><a href="./">Inicio</a></li>
+      <li><a href="nosotros" class="active">Nosotros</a></li>
+      <li><a href="productos">Productos</a></li>
+      <li><a href="consejos">Consejos</a></li>
+      <li><a href="experiencias">Experiencias</a></li>
+      <li><a href="contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="mobile-menu-backdrop" data-mobile-menu-backdrop></div>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <div class="mobile-menu-inner">
+    <a class="mobile-menu-link" href="./">
+      <strong>Inicio</strong>
+      <span>Volver al inicio</span>
+    </a>
+
+    <a class="mobile-menu-link" href="nosotros">
+      <strong>Nosotros</strong>
+      <span>Conoce nuestra historia</span>
+    </a>
+
+    <a class="mobile-menu-link" href="productos">
+      <strong>Productos</strong>
+      <span>Catálogo completo</span>
+    </a>
+
+    <a class="mobile-menu-link" href="consejos">
+      <strong>Consejos</strong>
+      <span>Consejos del cura</span>
+    </a>
+
+    <a class="mobile-menu-link" href="experiencias">
+      <strong>Experiencias</strong>
+      <span>Momentos Delicias Benditas</span>
+    </a>
+
+    <a class="mobile-menu-link" href="contacto">
+      <strong>Contacto</strong>
+      <span>WhatsApp y ubicación</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="about-page-hero">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="reveal">
+          <a href="./" class="breadcrumb">Inicio / Nosotros</a>
+
+          <h1 class="about-hero-title">
+            Tradición hecha
+            <span>con amor</span>
+          </h1>
+
+          <p class="about-hero-text">
+            En Delicias Benditas llevamos desde el año 2013 (<span data-years-since="2013">13</span> años de trayectoria) preparando y distribuyendo sabores que conectan con la tradición. Nacimos en Medellín con una idea clara: entregar productos de calidad, prácticos y llenos de ese sabor casero que todos reconocen.
+          </p>
+
+          <div class="about-hero-actions">
+            <a href="productos" class="btn btn-vino">Ver productos</a>
+            <a href="#historia" class="btn btn-outline">Nuestra historia</a>
+          </div>
+        </div>
+
+        <div class="about-hero-card reveal">
+          <img src="images/consumir.jpg" alt="Productos Delicias Benditas listos para servir">
+          <div class="about-stamp">
+            2013
+            <small>Desde 2013 · <span data-years-since="2013">13</span> años</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section" id="historia">
+    <div class="container">
+      <div class="story-grid">
+        <aside class="story-note reveal">
+          <span class="section-label">Nuestra esencia</span>
+          <h2>Más que comida, momentos.</h2>
+          <p>
+            Cada producto representa una mezcla entre receta tradicional, proceso cuidadoso y compromiso con quienes confían en nosotros para sus negocios, eventos y hogares.
+          </p>
+        </aside>
+
+        <div class="story-content">
+          <article class="story-block reveal">
+            <h3>De una receta familiar a una marca confiable</h3>
+            <p>
+              Delicias Benditas nace del amor por la comida tradicional colombiana. Empezamos con productos clásicos de la línea amarilla, buscando mantener ese sabor de siempre, pero con procesos pensados para responder a la demanda de familias, hogares, cadenas de supermercados, servicios de alimentación y catering, sector educativo, hotelero, parques recreativos, restaurantes y comercios.
+            </p>
+          </article>
+
+          <article class="story-block reveal">
+            <h3>Calidad que se siente desde el primer bocado</h3>
+            <p>
+              Cuidamos la textura, el relleno, la frescura y la presentación. Cada empanada, pastel, papa rellena, arepa o producto hojaldrado se elabora con atención al detalle para que llegue al cliente final con buena apariencia, buen sabor y buena experiencia.
+            </p>
+          </article>
+
+          <article class="story-block reveal">
+            <h3>Distribución pensada para crecer contigo</h3>
+            <p>
+              Entendemos que nuestros clientes necesitan constancia, cumplimiento y productos que roten bien. Por eso trabajamos para ofrecer soluciones prácticas, congeladas, listas para freír, listas para consumir y opciones hojaldradas para distintos momentos de venta.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Lo que nos mueve</span>
+          <h2 class="section-title">Nuestros <span>valores</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Construimos confianza desde lo simple: buen producto, buena atención, higiene, cumplimiento y sabor constante.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <article class="value-card reveal">
+          <div class="value-icon">🌽</div>
+          <h3>Sabor tradicional</h3>
+          <p>Respetamos las recetas y sabores que hacen parte de nuestra cultura gastronómica.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon">🤝</div>
+          <h3>Confianza</h3>
+          <p>Acompañamos a negocios y clientes con productos constantes, prácticos y confiables.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon">🧼</div>
+          <h3>Bioseguridad</h3>
+          <p>Cuidamos nuestros procesos para entregar productos con limpieza, orden y responsabilidad.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon">📦</div>
+          <h3>Distribución</h3>
+          <p>Pensamos en volumen, rotación y facilidad para que cada cliente pueda vender mejor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="certs-section" id="certificaciones">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Inocuidad & Respaldo</span>
+          <h2 class="section-title">Certificaciones y <span>Calidad</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Cada etapa de producción, congelación y entrega cuenta con respaldo sanitario, auditorías de calidad y control permanente de cadena de frío.
+        </p>
+      </div>
+
+      <div class="certs-grid">
+        <article class="cert-card cert-card-sgs reveal">
+          <a class="cert-seal" href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener" aria-label="Verificar certificación SGS GMP CO19/8656">
+            <img src="images/certificado.png" alt="Certificación SGS Buenas Prácticas de Manufactura CO19/8656">
+          </a>
+          <div>
+            <span class="cert-kicker">Certificado CO19/8656</span>
+            <h3>Buenas Prácticas de Manufactura (SGS · BPM / GMP)</h3>
+            <p>Auditados y certificados por SGS en Buenas Prácticas de Manufactura, garantizando procesos limpios, trazabilidad y estándares de inocuidad alimentaria.</p>
+            <a href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener" class="cert-verify-link">Verificar en SGS →</a>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <div class="cert-ico" aria-hidden="true">🛡️</div>
+          <div>
+            <span class="cert-kicker">Normativa Sanitaria</span>
+            <h3>Registros Sanitarios INVIMA</h3>
+            <p>Nuestras líneas de producción cuentan con Registros Sanitarios INVIMA vigentes, rotulado reglamentario y control microbiológico continuo.</p>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <div class="cert-ico" aria-hidden="true">❄️</div>
+          <div>
+            <span class="cert-kicker">Conservación & Logística</span>
+            <h3>Cadena de Frío Controlada</h3>
+            <p>Mantenemos monitoreo constante de temperatura en cuartos fríos, almacenamiento congelado (-18 °C) y transporte refrigerado hasta el destino final.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="container">
+      <span class="section-label">Cómo trabajamos</span>
+      <h2 class="section-title">Del proceso <span>a tu mesa</span></h2>
+      <p class="section-subtitle">
+        Nuestro trabajo combina tradición, cuidado y logística para que cada producto llegue listo para vender, preparar o disfrutar.
+      </p>
+
+      <div class="process-grid">
+        <article class="process-card reveal">
+          <div class="process-number">01</div>
+          <h3>Seleccionamos</h3>
+          <p>Elegimos ingredientes adecuados para mantener sabor, textura y calidad en cada referencia.</p>
+        </article>
+
+        <article class="process-card reveal">
+          <div class="process-number">02</div>
+          <h3>Preparamos</h3>
+          <p>Elaboramos productos congelados, listos y hojaldrados con procesos organizados y cuidadosos.</p>
+        </article>
+
+        <article class="process-card reveal">
+          <div class="process-number">03</div>
+          <h3>Distribuimos</h3>
+          <p>Entregamos soluciones prácticas y deliciosas para hogares, reuniones, eventos y negocios.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Nuestra línea</span>
+          <h2 class="section-title">Productos con <span>propósito</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Una marca construida alrededor del sabor, la practicidad y la tradición.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-item big reveal">
+          <img src="images/productos/empanada-de-carne-de-60gr.jpg" alt="Empanadas Delicias Benditas">
+          <div class="gallery-caption">
+            <strong>Congelados</strong>
+            <span>Listos para freír</span>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal">
+          <img src="images/productos/papa-rellena.jpg" alt="Papa rellena Delicias Benditas">
+          <div class="gallery-caption">
+            <strong>Tradición</strong>
+            <span>Sabor colombiano</span>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal">
+          <img src="images/productos/pastel-de-pollo-40gr.jpg" alt="Pastel de pollo Delicias Benditas">
+          <div class="gallery-caption">
+            <strong>Listos</strong>
+            <span>Para consumir</span>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal">
+          <img src="images/palito-de-queso-mediano.jpg" alt="Palito de queso Delicias Benditas">
+          <div class="gallery-caption">
+            <strong>Hojaldrados</strong>
+            <span>Pedidos especiales</span>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal">
+          <img src="images/empanada-argentina.jpg" alt="Empanada argentina Delicias Benditas">
+          <div class="gallery-caption">
+            <strong>Variedad</strong>
+            <span>Para tu negocio</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div class="container">
+      <h2>¿Quieres llevar Delicias Benditas a tu negocio?</h2>
+      <p>
+        Conoce nuestro catálogo y encuentra productos ideales para disfrutar en casa, compartir en reuniones y eventos o abastecer tu negocio.
+      </p>
+
+      <div class="about-cta-actions">
+        <a href="productos" class="btn btn-vino">Ver catálogo</a>
+        <a href="contacto" class="btn btn-outline">Contactarnos</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-main">Delicias Benditas</div>
+        <div class="footer-logo-sub">La mejor línea amarilla</div>
+        <p class="footer-desc">
+          Fritos, congelados y hojaldrados con sabor tradicional. Distribución para negocios, eventos y hogares.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Navegación</h3>
+        <ul class="footer-links">
+          <li><a href="./">Inicio</a></li>
+          <li><a href="nosotros">Nosotros</a></li>
+          <li><a href="productos">Productos</a></li>
+          <li><a href="consejos">Consejos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Productos</h3>
+        <ul class="footer-links">
+          <li><a href="productos">Congelados</a></li>
+          <li><a href="productos?linea=fritos">Fritos y hojaldrados</a></li>
+          <li><a href="productos?linea=temporada">Por temporada</a></li>
+          <li><a href="productos">Pedidos especiales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Contacto</h3>
+        <div class="footer-contact-item">
+          <small>WhatsApp</small>
+          <span>Escríbenos para cotizar tu pedido</span>
+        </div>
+        <div class="footer-contact-item">
+          <small>Ubicación</small>
+          <span>Medellín, Antioquia</span>
+        </div>
+        <div class="footer-contact-item">
+          <small>Horario</small>
+          <span>Lunes a sábado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Delicias Benditas. Todos los derechos reservados.</span>
+      <span>Sabor que conecta tradición y calidad.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const backdrop = document.querySelector('[data-mobile-menu-backdrop]');
+  const body = document.body;
+
+  function closeMenu() {
+    hamburger?.classList.remove('is-open');
+    mobileMenu?.classList.remove('open');
+    backdrop?.classList.remove('open');
+    body.classList.remove('menu-open');
+    hamburger?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openMenu() {
+    hamburger?.classList.add('is-open');
+    mobileMenu?.classList.add('open');
+    backdrop?.classList.add('open');
+    body.classList.add('menu-open');
+    hamburger?.setAttribute('aria-expanded', 'true');
+  }
+
+  hamburger?.addEventListener('click', () => {
+    if (mobileMenu.classList.contains('open')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  backdrop?.addEventListener('click', closeMenu);
+
+  document.querySelectorAll('.mobile-menu-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  const revealItems = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.16
+  });
+
+  revealItems.forEach(item => revealObserver.observe(item));
+
+});
+</script>
+
+</body>
+</html>

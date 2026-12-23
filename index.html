@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delicias Benditas – Sabor que conecta tradición y calidad</title>
+<link rel="icon" href="images/favicon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PALETA OFICIAL DELICIAS BENDITAS
+   Fondo base : blanco        #fff
+   Principal:  vino oscuro   #801D3A
+   Amarillo:   suave         #FFE278
+   Acento     : vinotinto     #801D3A
+   Tipografía: Bebas Neue (display) + Lato (cuerpo)
+============================================================ */
+:root {
+  --vino:        #801D3A;
+  --vino-dark:   #801D3A;
+  --vino-light:  #801D3A;
+  --crema:       #fff;
+  --crema-dark:  #fff;
+  --crema-light: #fff;
+  --amarillo:    #FFE278;
+  --amarillo-d:  #FFE278;
+  --texto:       #801D3A;
+  --texto-mid:   #801D3A;
+  --texto-suave: #801D3A;
+  --blanco:      #fff;
+
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-body:    'Lato', sans-serif;
+  --transition:   .32s cubic-bezier(.4,0,.2,1);
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --sombra-sm: 0 2px 14px rgba(128,29,58,.10);
+  --sombra-md: 0 6px 32px rgba(128,29,58,.16);
+  --sombra-lg: 0 14px 60px rgba(128,29,58,.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--crema-light); color: var(--texto); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== UTILIDADES ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--vino);
+  margin-bottom: 12px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 22px; height: 2px;
+  background: var(--vino);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: .04em;
+  color: var(--vino);
+  line-height: 1.02;
+  margin-bottom: 14px;
+}
+.section-title span { color: var(--vino); }
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--texto-suave);
+  max-width: 540px;
+  line-height: 1.78;
+  font-weight: 300;
+}
+
+/* BOTONES */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 30px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: .12em;
+  cursor: pointer; border: none;
+  transition: var(--transition);
+}
+.btn-vino {
+  background: var(--vino);
+  color: var(--crema);
+  box-shadow: 0 4px 20px rgba(128,29,58,.25);
+}
+.btn-vino:hover { background: var(--vino-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(128,29,58,.35); }
+.btn-amarillo {
+  background: var(--amarillo);
+  color: var(--vino);
+  box-shadow: 0 4px 18px rgba(255,226,120,.4);
+}
+.btn-amarillo:hover { background: var(--amarillo-d); transform: translateY(-2px); box-shadow: 0 8px 26px rgba(255,226,120,.55); }
+.btn-outline {
+  background: transparent;
+  color: var(--vino);
+  border: 2px solid var(--vino);
+}
+.btn-outline:hover { background: var(--vino); color: var(--crema); transform: translateY(-2px); }
+.btn-outline-crema {
+  background: transparent;
+  color: var(--vino);
+  border: 2px solid rgba(128, 29, 58,.5);
+}
+.btn-outline-crema:hover { background: rgba(255,226,120,.15); transform: translateY(-2px); }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-34px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(34px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+/* ===========================
+   NAVBAR ESTILO PERGAMINO / DELICIAS
+=========================== */
+
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1010;
+  background: rgba(255,255,255, .98);
+  box-shadow: 0 16px 34px rgba(128,29,58, .10);
+  isolation: isolate;
+}
+
+/* Barra superior vino */
+.top-bar {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255, 226, 120, .16), transparent 24%),
+    radial-gradient(circle at 84% 50%, rgba(255,226,120, .12), transparent 22%),
+    linear-gradient(90deg, var(--vino-dark) 0%, var(--vino) 45%, #801D3A 100%);
+  color: var(--crema-light);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 -1px 0 rgba(255,226,120, .16);
+}
+
+.top-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .15;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,226,120, .42) 1px, transparent 1px),
+    linear-gradient(110deg, transparent 0 46%, rgba(255, 255, 255, .06) 48% 50%, transparent 52% 100%);
+  background-size: 18px 18px, 220px 100%;
+}
+
+.top-bar-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1600px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.top-bar p {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: rgba(255,255,255, .94);
+  text-shadow: 0 1px 0 rgba(128,29,58, .18);
+}
+
+.top-bar p::before,
+.top-bar p::after {
+  content: '✣';
+  color: var(--amarillo);
+  font-size: 1.05rem;
+  line-height: 1;
+  opacity: .86;
+}
+
+.top-bar p::after {
+  transform: scaleX(-1);
+}
+
+.top-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.top-action-btn,
+.top-cart-btn {
+  border: none;
+  background: transparent;
+  color: var(--crema-light);
+  min-height: 42px;
+  padding: 0 18px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform .24s ease, background .24s ease, box-shadow .24s ease, color .24s ease;
+}
+
+.top-action-btn:hover {
+  background: rgba(255, 255, 255, .10);
+  transform: translateY(-1px);
+}
+
+.top-cart-btn {
+  background: linear-gradient(180deg, #fff 0%, var(--amarillo) 100%);
+  color: var(--texto);
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  text-transform: uppercase;
+  position: relative;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  box-shadow: inset 0 0 0 1px rgba(128, 29, 58, .12), 0 12px 24px rgba(128,29,58, .18);
+}
+
+.top-cart-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.top-cart-btn:hover {
+  background: linear-gradient(180deg, #fff 0%, var(--amarillo-d) 100%);
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(128, 29, 58, .16), 0 16px 30px rgba(128,29,58, .24);
+}
+
+.top-cart-btn .cart-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--vino);
+  color: var(--crema);
+  border-radius: 999px;
+  font-size: .86rem;
+  line-height: 1;
+  font-weight: 900;
+  border: none;
+  box-shadow: inset 0 -1px 0 rgba(255,226,120, .18);
+}
+
+/* Fila del logo */
+.logo-row {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 226, 120, .22), transparent 26%),
+    radial-gradient(circle at 18% 70%, rgba(128, 29, 58, .035), transparent 24%),
+    linear-gradient(180deg, #fff 0%, #fff 100%);
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(128, 29, 58, .10);
+}
+
+.logo-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .18;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(128, 29, 58, .12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.brand-center {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .24s ease, filter .24s ease;
+}
+
+.brand-center:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.brand-center img {
+  width: auto;
+  height: 148px;
+  max-width: min(430px, 58vw);
+  object-fit: contain;
+  filter: none;
+}
+
+/* Menú principal */
+.main-menu {
+  position: relative;
+  background: rgba(255,255,255, .98);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(128, 29, 58, .12);
+  box-shadow: 0 12px 28px rgba(128,29,58, .10);
+}
+
+.main-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 14px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 0, rgba(255,255,255, .98) 0 12px, transparent 12.5px) 0 0 / 24px 14px repeat-x;
+  filter: none;
+}
+
+.main-menu-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.main-menu-list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  padding: 0 12px;
+  color: #801D3A;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: .01em;
+  transition: transform .24s ease, color .24s ease;
+}
+
+.main-menu-list a::before {
+  content: '';
+  position: absolute;
+  inset: 14px 0;
+  z-index: -1;
+  background: rgba(128, 29, 58, .065);
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(.86);
+  transition: opacity .24s ease, transform .24s ease;
+}
+
+.main-menu-list a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--amarillo-d), var(--amarillo));
+  border-radius: 999px;
+  transform: translateX(-50%);
+  transition: width .24s ease;
+}
+
+.main-menu-list a:hover,
+.main-menu-list a.active {
+  color: var(--vino);
+  transform: translateY(-1px);
+}
+
+.main-menu-list a:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.main-menu-list a:hover::after,
+.main-menu-list a.active::after {
+  width: 62px;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  position: absolute;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+  padding: 0;
+  background: rgba(128, 29, 58, .075);
+  border: 1px solid rgba(128, 29, 58, .16);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.hamburger:hover {
+  background: var(--vino);
+  border-color: var(--vino);
+  box-shadow: 0 12px 22px rgba(128, 29, 58, .18);
+}
+
+.hamburger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  background: var(--vino);
+  border-radius: 2px;
+  transition: transform .24s ease, top .24s ease, opacity .18s ease;
+}
+
+.hamburger:hover span,
+.hamburger.is-open span {
+  background: var(--amarillo);
+}
+
+.hamburger span:nth-child(1) { top: 13px; }
+.hamburger span:nth-child(2) { top: 20px; }
+.hamburger span:nth-child(3) { top: 27px; }
+
+.hamburger.is-open span:nth-child(1) {
+  top: 20px;
+  transform: rotate(45deg);
+}
+
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.hamburger.is-open span:nth-child(3) {
+  top: 20px;
+  transform: rotate(-45deg);
+}
+
+/* Menú mobile */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1004;
+  background: rgba(128,29,58, .36);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+
+.mobile-menu-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 190px;
+  right: 18px;
+  z-index: 1006;
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--blanco);
+  border: 1px solid rgba(128, 29, 58, .14);
+  border-radius: 14px;
+  box-shadow: 0 26px 70px rgba(128,29,58, .22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(.98);
+  transform-origin: top right;
+  transition: opacity .24s ease, visibility .24s ease, transform .24s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-menu-inner {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--texto);
+  transition: background .22s ease, color .22s ease, transform .22s ease;
+}
+
+.mobile-menu-link:hover {
+  background: rgba(128, 29, 58, .08);
+  color: var(--vino);
+  transform: translateX(2px);
+}
+
+.mobile-menu-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.mobile-menu-copy span {
+  font-size: .94rem;
+  font-weight: 900;
+}
+
+.mobile-menu-copy small {
+  color: var(--texto-suave);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.hero-slide picture,
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-slide img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media(max-width: 768px) {
+  .hero-carousel {
+    height: 520px;
+    min-height: 520px;
+    max-height: none;
+  }
+
+  .hero-slide img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media(max-width: 520px) {
+  .hero-carousel {
+    height: 460px;
+    min-height: 460px;
+  }
+
+  .hero-slide img {
+    object-position: center top;
+  }
+}
+/* Responsive */
+@media(max-width: 920px) {
+  .top-bar-inner {
+    width: min(100% - 24px, 1200px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+
+  .top-bar p {
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: .82rem;
+    text-align: left;
+  }
+
+  .top-bar p::after {
+    content: none;
+  }
+
+  .top-actions {
+    grid-column: 2;
+  }
+
+  .top-action-btn {
+    display: none;
+  }
+
+  .logo-row {
+    min-height: 126px;
+  }
+
+  .brand-center img {
+    height: 118px;
+    max-width: min(330px, 62vw);
+  }
+
+  .main-menu {
+    min-height: 60px;
+    justify-content: flex-end;
+    padding: 0 18px;
+  }
+
+  .main-menu-list {
+    display: none;
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    top: 252px;
+    max-height: calc(100vh - 270px);
+  }
+
+}
+
+@media(max-width: 560px) {
+  .top-bar {
+    min-height: auto;
+  }
+
+  .top-bar-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .top-bar p {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 9px 14px;
+    line-height: 1.35;
+  }
+
+  .top-bar p::before {
+    content: none;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: center;
+    padding: 0 14px 8px;
+  }
+
+  .top-cart-btn {
+    width: auto;
+    min-width: 164px;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 999px;
+  }
+
+  .top-cart-btn .cart-badge {
+    min-width: 26px;
+    height: 26px;
+    font-size: .8rem;
+  }
+
+  .logo-row {
+    min-height: 108px;
+  }
+
+  .brand-center img {
+    height: 102px;
+    max-width: min(285px, 72vw);
+  }
+
+  .main-menu {
+    min-height: 56px;
+  }
+
+  .mobile-menu {
+    top: 246px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+
+}
+
+/* ===========================
+   HERO CAROUSEL
+=========================== */
+#hero {
+  --hero-offset: 292px;
+  position: relative;
+  padding: var(--hero-offset) 0 0;
+  overflow: hidden;
+  background: var(--blanco);
+}
+
+.hero-carousel {
+  position: relative;
+  height: min(47.92vw, calc(100svh - var(--hero-offset)));
+  min-height: 420px;
+  max-height: 720px;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .72s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ===========================
+   BRAND BAR
+=========================== */
+.brand-bar { background: var(--amarillo); padding: 13px 0; overflow: hidden; }
+.brand-bar-track { display: flex; gap: 44px; animation: marquee 22s linear infinite; white-space: nowrap; }
+.brand-bar-item { display: flex; align-items: center; gap: 10px; color: var(--vino); font-size: .78rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; flex-shrink: 0; }
+.brand-bar-item .sep { color: rgba(128,29,58,.3); font-size: .9rem; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ===========================
+   NOSOTROS
+=========================== */
+#nosotros { padding: 100px 0; background: var(--blanco); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-img-wrap {
+  position: relative;
+  width: min(100%, 540px);
+}
+.about-img-main {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--r-md);
+  background: var(--blanco);
+  border: 1px solid rgba(128,29,58,.14);
+  padding: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(128,29,58,.14);
+  position: relative;
+}
+.about-img-main::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border: 1px dashed rgba(128,29,58,.16);
+  border-radius: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+.about-img-main::after {
+  content: none;
+}
+.about-img-main img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid rgba(128,29,58,.12);
+  border-radius: 12px;
+  display: block;
+}
+.about-deco-tl { position: absolute; top: -10px; left: -10px; width: 52px; height: 52px; border-top: 3px solid var(--vino); border-left: 3px solid var(--vino); border-radius: 3px 0 0 0; }
+.about-deco-br { position: absolute; bottom: -10px; right: -10px; width: 52px; height: 52px; border-bottom: 3px solid var(--vino); border-right: 3px solid var(--vino); border-radius: 0 0 3px 0; }
+.about-img-card { position: absolute; bottom: -22px; right: -16px; z-index: 4; background: var(--vino); padding: 18px 22px; border-radius: var(--r-sm); text-align: center; box-shadow: var(--sombra-lg); }
+.about-img-card .big-num { font-family: var(--font-display); font-size: 2.6rem; color: var(--amarillo); line-height: 1; letter-spacing: .04em; }
+.about-img-card .label { font-size: .68rem; color: rgba(255,226,120,.65); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+.about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.about-val { background: var(--crema-light); border: 1px solid rgba(128,29,58,.08); border-radius: var(--r-sm); padding: 16px; display: flex; gap: 11px; transition: var(--transition); }
+.about-val:hover { background: var(--crema); border-color: rgba(128,29,58,.2); transform: translateY(-3px); box-shadow: var(--sombra-sm); }
+.about-val .icon { font-size: 1.35rem; flex-shrink: 0; }
+.about-val .vt { font-size: .86rem; font-weight: 900; color: var(--vino); margin-bottom: 3px; letter-spacing: .04em; }
+.about-val .vs { font-size: .78rem; color: var(--texto-suave); line-height: 1.5; font-weight: 300; }
+/* ===========================
+   PRODUCTOS
+=========================== */
+.products-section { 
+  padding: 86px 0; 
+}
+
+.products-section.bg-crema { 
+  background: var(--crema-light); 
+}
+
+.products-section.bg-crema2 { 
+  background: var(--crema); 
+}
+
+.products-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-end; 
+  margin-bottom: 44px; 
+  flex-wrap: wrap; 
+  gap: 18px; 
+}
+
+.products-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 30px; 
+}
+
+/* CARD PRINCIPAL */
+.prod-card {
+  background: var(--blanco);
+  border: 1px solid rgba(128, 29, 58, .12);
+  border-radius: 18px;
+  padding: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(128, 29, 58, .09);
+}
+
+.prod-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(128, 29, 58, .24);
+  box-shadow: 0 18px 44px rgba(128, 29, 58, .17);
+}
+
+/* MARCO DE LA IMAGEN */
+.prod-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 29, 58, .16);
+  background: var(--crema-light);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+}
+
+/* Quitamos el marco punteado viejo */
+.prod-card-img::before {
+  content: none;
+  display: none;
+}
+
+/* Degradado suave encima de la imagen */
+.prod-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(128,29,58, .10) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.prod-photo-tag {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  overflow: hidden;
+  display: block;
+}
+
+.prod-card:nth-child(even) .prod-photo-tag,
+.prod-card:hover .prod-photo-tag {
+  transform: none;
+  box-shadow: none;
+}
+
+.prod-photo-tag img,
+.prod-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 13px;
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.prod-card:hover .prod-photo-tag img {
+  transform: scale(1.05);
+  filter: none;
+}
+
+.prod-photo-label {
+  display: none;
+}
+
+/* FONDOS DE CARDS */
+.ci-1 { background: linear-gradient(145deg, #fff, var(--crema)); }
+.ci-2 { background: linear-gradient(145deg, #fff, var(--amarillo)); }
+.ci-3 { background: linear-gradient(145deg, #fff, #fff); }
+.ci-4 { background: linear-gradient(145deg, #fff, #fff); }
+.ci-5 { background: linear-gradient(145deg, #fff, #fff); }
+.ci-6 { background: linear-gradient(145deg, #fff, #fff); }
+
+/* BADGE */
+.prod-badge { 
+  position: absolute; 
+  top: 11px; 
+  left: 11px; 
+  background: var(--vino); 
+  color: var(--crema); 
+  font-size: .65rem; 
+  font-weight: 900; 
+  letter-spacing: .12em; 
+  text-transform: uppercase; 
+  padding: 4px 10px; 
+  border-radius: 3px; 
+  z-index: 5; 
+}
+
+.prod-badge.mb { 
+  background: var(--vino); 
+}
+
+/* CUERPO */
+.prod-card-body { 
+  padding: 20px 14px 8px; 
+}
+
+.prod-card-name { 
+  font-family: var(--font-display); 
+  font-size: 1.22rem; 
+  letter-spacing: .06em; 
+  color: var(--vino); 
+  margin-bottom: 7px; 
+}
+
+.prod-card-desc { 
+  font-size: .84rem; 
+  color: var(--texto-suave); 
+  line-height: 1.65; 
+  margin-bottom: 16px; 
+  font-weight: 300; 
+}
+
+.prod-card-footer { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  border-top: 1px solid rgba(128,29,58,.07); 
+  padding-top: 13px; 
+}
+
+.prod-card-tag { 
+  font-size: .68rem; 
+  font-weight: 900; 
+  letter-spacing: .1em; 
+  text-transform: uppercase; 
+  color: var(--vino); 
+  background: rgba(128,29,58,.07); 
+  border: 1px solid rgba(128,29,58,.13); 
+  padding: 4px 10px; 
+  border-radius: 3px; 
+}
+
+.prod-card-tag.mt { 
+  color: var(--vino); 
+  background: rgba(128,29,58,.07); 
+  border-color: rgba(128,29,58,.14); 
+}
+
+.btn-ver {
+  border: 0; background: transparent; cursor: pointer; font-family: inherit; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 5px; 
+  font-size: .8rem; 
+  font-weight: 900; 
+  color: var(--texto-suave); 
+  letter-spacing: .07em; 
+  text-transform: uppercase; 
+  transition: var(--transition); 
+}
+
+.btn-ver svg { 
+  transition: transform var(--transition); 
+}
+
+.btn-ver:hover { 
+  color: var(--vino); 
+}
+
+.btn-ver:hover svg { 
+  transform: translateX(4px); 
+}
+
+/* ===========================
+   CONSEJOS DEL CURA
+=========================== */
+#consejos {
+  padding: 90px 0;
+  background: var(--vino);
+  position: relative; overflow: hidden;
+}
+#consejos::before {
+  content: ''; position: absolute; top: -80px; left: -80px; width: 450px; height: 450px;
+  background: radial-gradient(circle, #801D3A 0%, transparent 65%); pointer-events: none;
+}
+#consejos::after {
+  content: ''; position: absolute; bottom: -50px; right: -50px; width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(128,29,58,.18) 0%, transparent 65%); pointer-events: none;
+}
+#consejos .section-label { color: var(--amarillo); }
+#consejos .section-label::before { background: var(--amarillo); }
+#consejos .section-title { color: var(--crema); }
+#consejos .section-title span { color: var(--amarillo); }
+#consejos .section-subtitle { color: rgba(255,226,120,.6); }
+
+.consejos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(296px, 1fr)); gap: 18px; margin-top: 46px; }
+.consejo-card {
+  background: rgba(255,226,120,.07);
+  border: 1px solid rgba(255,226,120,.1);
+  border-radius: var(--r-md); padding: 26px;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.consejo-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--amarillo); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+.consejo-card:hover { background: rgba(255,226,120,.12); border-color: rgba(255,226,120,.22); transform: translateY(-5px); box-shadow: 0 14px 45px rgba(128,29,58,.2); }
+.consejo-card:hover::after { transform: scaleX(1); }
+.consejo-icon { width: 46px; height: 46px; background: rgba(255,226,120,.12); border: 1px solid rgba(255,226,120,.18); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 16px; transition: var(--transition); }
+.consejo-card:hover .consejo-icon { background: rgba(255,226,120,.2); transform: scale(1.05); }
+.consejo-cat { font-size: .67rem; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--amarillo); margin-bottom: 7px; }
+.consejo-title { font-family: var(--font-display); font-size: 1.12rem; letter-spacing: .06em; color: var(--crema); margin-bottom: 11px; line-height: 1.18; }
+.consejo-text { font-size: .84rem; color: rgba(255,226,120,.6); line-height: 1.74; margin-bottom: 18px; font-weight: 300; }
+.consejo-link { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--amarillo); transition: var(--transition); }
+.consejo-link:hover { gap: 12px; }
+
+/* ===========================
+   CTA BAND
+=========================== */
+.cta-band {
+  background: var(--crema);
+  padding: 80px 0; text-align: center;
+  position: relative; overflow: hidden;
+  border-top: 3px solid var(--amarillo);
+  border-bottom: 3px solid var(--amarillo);
+}
+.cta-band::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(128,29,58,.05) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+.cta-band h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: .06em; color: var(--vino); margin-bottom: 13px; position: relative; }
+.cta-band p { font-size: 1rem; color: var(--texto-suave); margin-bottom: 34px; font-weight: 400; position: relative; }
+.cta-band-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; }
+
+/* ===========================
+   FOOTER
+=========================== */
+#footer { background: var(--vino-dark); color: rgba(255,226,120,.6); padding: 68px 0 0; border-top: 3px solid var(--amarillo); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 46px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,226,120,.1); }
+.footer-logo-main { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: .08em; color: var(--crema); line-height: 1; margin-bottom: 3px; }
+.footer-logo-sub { font-size: .62rem; letter-spacing: .2em; color: rgba(255,226,120,.45); text-transform: uppercase; font-weight: 900; margin-bottom: 16px; }
+.footer-desc { font-size: .86rem; line-height: 1.82; color: rgba(255,226,120,.45); margin-bottom: 22px; max-width: 255px; font-weight: 300; }
+.social-links { display: flex; gap: 7px; }
+.social-btn { width: 34px; height: 34px; border-radius: 5px; background: rgba(255,226,120,.08); border: 1px solid rgba(255,226,120,.12); display: flex; align-items: center; justify-content: center; font-size: .95rem; color: rgba(255,226,120,.6); transition: var(--transition); cursor: pointer; }
+.social-btn:hover { background: var(--amarillo); border-color: var(--amarillo); color: var(--vino); transform: translateY(-3px); }
+.footer-col-title { font-family: var(--font-display); font-size: .95rem; letter-spacing: .1em; color: var(--crema); margin-bottom: 20px; padding-bottom: 11px; border-bottom: 1px solid rgba(255,226,120,.12); }
+.footer-links li { margin-bottom: 9px; }
+.footer-links a { font-size: .84rem; color: rgba(255,226,120,.45); transition: var(--transition); display: flex; align-items: center; gap: 7px; font-weight: 300; }
+.footer-links a:hover { color: var(--amarillo); padding-left: 4px; }
+.footer-contact-item { display: flex; gap: 11px; margin-bottom: 14px; align-items: flex-start; }
+.footer-contact-icon { width: 33px; height: 33px; background: rgba(255,226,120,.08); border: 1px solid rgba(255,226,120,.1); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+.footer-contact-info .lbl { font-size: .66rem; color: rgba(255,226,120,.45); letter-spacing: .12em; text-transform: uppercase; font-weight: 900; margin-bottom: 2px; }
+.footer-contact-info .val { font-size: .85rem; color: rgba(255,226,120,.65); line-height: 1.55; }
+.footer-hours-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,226,120,.07); font-size: .83rem; }
+.footer-hours-item .days { color: rgba(255,226,120,.45); }
+.footer-hours-item .time { color: var(--amarillo); font-weight: 900; font-size: .8rem; letter-spacing: .04em; }
+.footer-bottom { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-copy { font-size: .8rem; color: rgba(255,226,120,.28); }
+.footer-copy strong { color: var(--amarillo); font-weight: 900; }
+.footer-copy span { color: rgba(255,226,120,.4); }
+.footer-tagline { font-family: var(--font-display); font-size: .88rem; letter-spacing: .12em; color: rgba(255,226,120,.2); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  #hero{--hero-offset:260px;padding:var(--hero-offset) 0 0}
+  .hero-carousel{height:min(50vw, calc(100svh - var(--hero-offset)));min-height:430px;max-height:640px}
+  .hero-visual,.store-hero-visual{display:none}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-img-wrap{width:min(100%,540px);margin:0 auto 18px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:inline-flex}
+  .nav-inner{padding:0 8px 0 10px;gap:8px}
+  .nav-logo{flex:1 1 auto;min-width:0;gap:8px}
+  .nav-logo-icon{width:48px;height:42px}
+  .nav-logo>div{min-width:0;display:flex;align-items:center}
+  .nav-logo-main{max-width:124px;text-align:center;font-size:1.26rem;line-height:.95;letter-spacing:.06em}
+  .nav-logo-sub{display:none}
+  .nav-actions{gap:6px;flex-shrink:0}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .products-header{flex-direction:column;align-items:flex-start}
+  .about-values{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  #hero{--hero-offset:256px;min-height:auto;padding:var(--hero-offset) 0 0}
+  .hero-carousel{height:420px;min-height:420px;max-height:none}
+  .about-grid{gap:56px}
+  .about-img-wrap{width:min(100%,390px);margin-bottom:18px}
+  .about-img-main{padding:10px;border-radius:14px}
+  .about-img-main::before{inset:14px;border-radius:10px}
+  .about-img-main img{border-radius:9px}
+  .about-deco-tl{top:-9px;left:-9px;width:42px;height:42px}
+  .about-deco-br{bottom:-9px;right:-9px;width:42px;height:42px}
+  .about-img-card{right:-6px;bottom:-22px;padding:14px 16px}
+  .about-img-card .big-num{font-size:2rem}
+  .about-img-card .label{font-size:.58rem}
+  .cta-band-btns{flex-direction:column;align-items:center}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+  .hero-carousel{height:380px;min-height:380px}
+  .about-img-wrap{width:calc(100% - 10px)}
+}
+
+@media(max-width:900px){
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  @media(max-width: 520px) {
+  .hero-carousel {
+    height: 520px;
+    min-height: 520px;
+  }
+
+  .hero-slide img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+}
+
+/* ===========================
+   FIX HERO RESPONSIVE FINAL
+=========================== */
+
+.hero-slide picture,
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-slide img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tablet */
+@media(max-width: 768px) {
+  #hero {
+    --hero-offset: 252px;
+    padding: var(--hero-offset) 0 0;
+  }
+
+  .hero-carousel {
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: none !important;
+  }
+
+  .hero-slide img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Celular */
+@media(max-width: 520px) {
+  #hero {
+    --hero-offset: 246px;
+    padding: var(--hero-offset) 0 0;
+  }
+
+  .hero-carousel {
+    height: 520px !important;
+    min-height: 520px !important;
+    max-height: none !important;
+  }
+
+  .hero-slide img {
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+/* Celular pequeño */
+@media(max-width: 380px) {
+  .hero-carousel {
+    height: 480px !important;
+    min-height: 480px !important;
+  }
+}
+
+/* ===========================
+   FIX MOBILE MENU ENCIMA DEL EFECTO
+=========================== */
+
+#navbar {
+  z-index: 3000 !important;
+}
+
+.main-menu {
+  z-index: 10;
+}
+
+.main-menu::after {
+  z-index: 1;
+}
+
+.mobile-menu-backdrop {
+  z-index: 2990 !important;
+}
+
+.mobile-menu {
+  z-index: 4000 !important;
+  top: 238px !important;
+}
+
+.mobile-menu.open {
+  z-index: 4000 !important;
+}
+
+/* Para que el botón de cerrar/hamburger también quede por encima */
+.hamburger {
+  z-index: 4100 !important;
+}
+@media(max-width: 560px) {
+  .mobile-menu {
+    top: 230px !important;
+  }
+}
+
+@media(max-width: 420px) {
+  .mobile-menu {
+    top: 226px !important;
+  }
+}
+
+/* ===========================
+   FIX MOBILE MENU DEBAJO DEL EFECTO ONDULADO
+=========================== */
+
+#navbar {
+  z-index: 3000 !important;
+}
+
+.main-menu {
+  z-index: 20 !important;
+}
+
+.main-menu::after {
+  z-index: 25 !important;
+}
+
+.mobile-menu-backdrop {
+  z-index: 2500 !important;
+}
+
+.mobile-menu {
+  z-index: 2600 !important;
+  top: 286px !important;
+}
+
+.mobile-menu.open {
+  z-index: 2600 !important;
+}
+
+.hamburger {
+  z-index: 3100 !important;
+}
+
+
+/* ===========================
+   CONGELADOS: card completa clicable + botón vino
+=========================== */
+a.prod-card { display: block; color: inherit; text-decoration: none; }
+#congelados .btn-ver, #listos .btn-ver, #hojaldrados .btn-ver {
+  background: var(--vino);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(128,29,58,.22);
+}
+#congelados a.prod-card:hover .btn-ver, #listos a.prod-card:hover .btn-ver, #hojaldrados a.prod-card:hover .btn-ver { background: var(--vino-dark); color: #fff; }
+#congelados a.prod-card:hover .btn-ver svg, #listos a.prod-card:hover .btn-ver svg, #hojaldrados a.prod-card:hover .btn-ver svg { transform: translateX(4px); }
+#congelados a.prod-card:focus-visible, #listos a.prod-card:focus-visible, #hojaldrados a.prod-card:focus-visible { outline: 3px solid var(--vino); outline-offset: 4px; }
+</style>
+<link rel="stylesheet" href="header-compact.css?v=certs-1">
+<link rel="stylesheet" href="hero.css">
+<script src="./java/header-compact.js?v=certs-1" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR NUEVO ESTILO DELICIAS / PERGAMINO -->
+<header id="navbar" class="site-header">
+
+  <!-- Barra superior -->
+  <!-- Logo centrado -->
+  <div class="logo-row">
+    <a href="./" class="brand-center">
+      <img src="images/delicias-benditas-logo-500.png" alt="Delicias Benditas">
+    </a>
+  </div>
+
+  <!-- Menú principal -->
+  <nav class="main-menu" aria-label="Menú principal">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="main-menu-list">
+      <li><a href="./" class="active">Inicio</a></li>
+      <li><a href="nosotros">Nosotros</a></li>
+      <li><a href="productos">Productos</a></li>
+      <li><a href="consejos">Consejos</a></li>
+      <li><a href="experiencias">Experiencias</a></li>
+      <li><a href="contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+</header>
+
+<!-- MENÚ MOBILE -->
+<div class="mobile-menu-backdrop" data-mobile-menu-backdrop></div>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <div class="mobile-menu-inner">
+    <a class="mobile-menu-link" href="./">
+      <span class="mobile-menu-copy"><span>Inicio</span><small>Volver al inicio</small></span>
+    </a>
+
+    <a class="mobile-menu-link" href="nosotros">
+      <span class="mobile-menu-copy"><span>Nosotros</span><small>Conoce nuestra historia</small></span>
+    </a>
+
+    <a class="mobile-menu-link" href="productos">
+      <span class="mobile-menu-copy"><span>Productos</span><small>Catálogo completo</small></span>
+    </a>
+
+    <a class="mobile-menu-link" href="consejos">
+      <span class="mobile-menu-copy"><span>Consejos</span><small>Consejos del cura</small></span>
+    </a>
+
+    <a class="mobile-menu-link" href="experiencias">
+      <span class="mobile-menu-copy"><span>Experiencias</span><small>Momentos Delicias Benditas</small></span>
+    </a>
+
+    <a class="mobile-menu-link" href="contacto">
+      <span class="mobile-menu-copy"><span>Contacto</span><small>WhatsApp y ubicación</small></span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-carousel" aria-label="Delicias Benditas">
+    <article class="hero-slide is-active" aria-hidden="false">
+      <div class="hero-brand">
+        <img class="hero-brand-img" src="images/hero-sabor-tradicion.jpg" width="2000" height="1333" alt="Empanadas, pasteles y arepas de huevo de Delicias Benditas con salsas" loading="eager" fetchpriority="high">
+        <div class="hero-copy">
+          <h1 class="hero-title">Sabor y <span>Tradición</span></h1>
+          <p class="hero-lead">Fritos surtidos<br>para tu hogar y negocio.</p>
+          <p class="hero-text">Empanadas, pasteles y más variedades con el sabor tradicional de <strong>Delicias Benditas.</strong></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BRAND BAR -->
+<div class="brand-bar">
+  <div class="brand-bar-track">
+    <div class="brand-bar-item"><span>🫓</span>Empanadas de carne<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🍗</span>Pastel de pollo<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥔</span>Papa rellena<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥚</span>Arepa de huevo<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥐</span>Hojaldres<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>❄️</span>Congelados premium<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>📦</span>Para tu hogar y negocio<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🫓</span>Empanadas de carne<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🍗</span>Pastel de pollo<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥔</span>Papa rellena<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥚</span>Arepa de huevo<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>🥐</span>Hojaldres<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>❄️</span>Congelados premium<span class="sep">✦</span></div>
+    <div class="brand-bar-item"><span>📦</span>Para tu hogar y negocio<span class="sep">✦</span></div>
+  </div>
+</div>
+
+<!-- CONGELADOS -->
+<section class="products-section bg-crema" id="congelados">
+  <div class="container">
+    <div class="products-header reveal">
+      <div>
+        <span class="section-label">❄️ Categoría 01</span>
+        <h2 class="section-title">Congelados</h2>
+        <p class="section-subtitle">Productos listos para freír o calentar en tu hogar, compartir en familia o para tu negocio.</p>
+      </div>
+      <a href="productos" class="btn btn-outline">Ver todos</a>
+    </div>
+    <div class="products-grid">
+      <a class="prod-card reveal" href="productos?linea=congelados"><div class="prod-card-img ci-1"><div class="prod-photo-tag"><img src="images/productos/empanada-de-carne-de-60gr.jpg" alt="Empanada de carne"><span class="prod-photo-label">Empanada</span></div><span class="prod-badge">Popular</span></div><div class="prod-card-body"><div class="prod-card-name">Empanadas de Carne</div><div class="prod-card-desc">Masa de maíz crujiente rellena de carne y papa tradicional. Lista para freír en aceite caliente.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=congelados" style="transition-delay:.2s"><div class="prod-card-img ci-3"><div class="prod-photo-tag"><img src="images/productos/arepa-de-huevo-140gr.jpg" alt="Arepa de huevo"><span class="prod-photo-label">Arepa</span></div></div><div class="prod-card-body"><div class="prod-card-name">Arepa de Huevo Sencilla</div><div class="prod-card-desc">La reina de la fritanga colombiana. Arepa de maíz rellena de huevo, crujiente por fuera.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=congelados" style="transition-delay:.3s"><div class="prod-card-img ci-4"><div class="prod-photo-tag"><img src="images/productos/pastel-de-pollo-60gr.jpg" alt="Pastel de pollo"><span class="prod-photo-label">Pastel</span></div></div><div class="prod-card-body"><div class="prod-card-name">Pasteles de Pollo</div><div class="prod-card-desc">El pastel de pollo más crujiente. Masa de maiz rellena de pollo y papa</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- LISTOS PARA CONSUMO -->
+<section class="products-section" id="listos" style="background:var(--blanco)">
+  <div class="container">
+    <div class="products-header reveal">
+      <div>
+        <span class="section-label">🍽️ Categoría 02</span>
+        <h2 class="section-title">Listos para <span>consumo</span></h2>
+        <p class="section-subtitle">Productos ya preparados con todo el sabor. Ideales para tu hogar, reuniones, eventos o tu negocio.</p>
+      </div>
+      <a href="productos?linea=fritos" class="btn btn-outline">Ver todos</a>
+    </div>
+    <div class="products-grid">
+      <a class="prod-card reveal" href="productos?linea=fritos"><div class="prod-card-img ci-6"><div class="prod-photo-tag"><img src="images/productos/pastel-de-pollo-40gr.jpg" alt="Pastel de pollo listo"><span class="prod-photo-label">Pastel listo</span></div><span class="prod-badge mb">Listo</span></div><div class="prod-card-body"><div class="prod-card-name">Pastel de Pollo</div><div class="prod-card-desc">Pollo aderezado en masa tierna y dorada. Uno de los favoritos de siempre para compartir.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=fritos" style="transition-delay:.1s"><div class="prod-card-img ci-1"><div class="prod-photo-tag"><img src="images/productos/empanada-de-papa-y-carne-30-gr.jpg" alt="Empanadas listas"><span class="prod-photo-label">Empanadas</span></div></div><div class="prod-card-body"><div class="prod-card-name">Empanada de Papa y Carne</div><div class="prod-card-desc">Nuestra estrella ya lista: crujiente por fuera, sabrosa por dentro. Solo calentar y servir.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=fritos" style="transition-delay:.2s"><div class="prod-card-img ci-5"><div class="prod-photo-tag"><img src="images/productos/papa-rellena.jpg" alt="Papa rellena lista"><span class="prod-photo-label">Papa lista</span></div></div><div class="prod-card-body"><div class="prod-card-name">Papa Rellena</div><div class="prod-card-desc">El frito más vendido en colombia. Deliciosa papa rellena con abundante carne. </div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- HOJALDRADOS -->
+<section class="products-section bg-crema" id="hojaldrados">
+  <div class="container">
+    <div class="products-header reveal">
+      <div>
+        <span class="section-label">🥐 Categoría 03</span>
+        <h2 class="section-title">Hojaldrados</h2>
+        <p class="section-subtitle">Masa laminada y dorada con rellenos tradicionales. Horneados, crujientes y perfectos para tu hogar, reuniones, eventos y negocios.</p>
+      </div>
+      <a href="productos?linea=hojaldrados" class="btn btn-outline">Ver todos</a>
+    </div>
+    <div class="products-grid">
+      <a class="prod-card reveal" href="productos?linea=hojaldrados"><div class="prod-card-img ci-2"><div class="prod-photo-tag"><img src="images/empanada-argentina.jpg" alt="Empanada argentina de carne de res"><span class="prod-photo-label">Argentina</span></div><span class="prod-badge mb">Horneado</span></div><div class="prod-card-body"><div class="prod-card-name">Empanada Argentina</div><div class="prod-card-desc">Láminas de masa hojaldrada dorada rellena de jugosa carne de res sazonada al estilo argentino. Textura exquisita.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=hojaldrados" style="transition-delay:.1s"><div class="prod-card-img ci-3"><div class="prod-photo-tag"><img src="images/pastel-de-pollo-con-verduras.jpg" alt="Pastel de pollo con verduras"><span class="prod-photo-label">Pastel hojaldre</span></div></div><div class="prod-card-body"><div class="prod-card-name">Pastel de Pollo con Verduras</div><div class="prod-card-desc">Pollo guisado con especias tradicionales envuelta en una cubierta perfectamente laminada.</div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+      <a class="prod-card reveal" href="productos?linea=hojaldrados" style="transition-delay:.2s"><div class="prod-card-img ci-4"><div class="prod-photo-tag"><img src="images/palito-de-queso-mediano.jpg" alt="Palito de queso"><span class="prod-photo-label">Palito</span></div></div><div class="prod-card-body"><div class="prod-card-name">Palito de Queso Mediano</div><div class="prod-card-desc">Palito de queso horneado tradicional, crujiente y perfecto. </div><div class="prod-card-footer"><span class="btn-ver">Comprar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIÓN DE CALIDAD SGS, INVIMA Y CADENA DE FRÍO -->
+<section class="products-section" id="calidad-sgs" style="background:var(--blanco)">
+  <div class="container">
+    <div class="sgs-home-card reveal">
+      <a class="sgs-home-seal" href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener" aria-label="Verificar certificación SGS GMP CO19/8656">
+        <img src="images/certificado.png" alt="Certificación de Buenas Prácticas de Manufactura SGS GMP CO19/8656">
+      </a>
+      <div>
+        <span class="section-label">✔ Calidad Certificada</span>
+        <h2 class="section-title" style="margin-bottom:10px">Certificaciones y Respaldo de <span>Calidad</span></h2>
+        <p class="section-subtitle" style="margin:0 0 14px;max-width:720px">Contamos con certificación internacional en <strong>Buenas Prácticas de Manufactura (BPM / GMP)</strong> otorgada por <strong>SGS</strong> (Certificado <strong>CO19/8656</strong>), <strong>Registros Sanitarios INVIMA vigentes</strong> y control riguroso de <strong>cadena de frío y trazabilidad</strong> desde nuestra planta hasta tu hogar o negocio.</p>
+        <div class="cert-chips">
+          <span class="cert-chip">SGS · BPM / GMP CO19/8656</span>
+          <span class="cert-chip">Registros Sanitarios INVIMA</span>
+          <span class="cert-chip">Cadena de Frío Controlada</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+          <a href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener" class="btn btn-outline">Verificar certificado SGS →</a>
+          <a href="nosotros#certificaciones" class="btn btn-vino">Ver nuestras certificaciones</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSEJOS DEL CURA -->
+<section id="consejos">
+  <div class="container">
+    <div style="max-width:560px" class="reveal">
+      <span class="section-label">💡 Blog & Tips</span>
+      <h2 class="section-title">Consejos<br><span>del Cura</span></h2>
+      <p class="section-subtitle">El saber de siempre, compartido con confianza. Aprende a preparar, conservar y sacar el mayor provecho de nuestros productos.</p>
+    </div>
+    <div class="consejos-grid">
+      <div class="consejo-card reveal"><div class="consejo-icon">🔥</div><div class="consejo-cat">Preparación</div><div class="consejo-title">El secreto del aceite perfecto para freír</div><div class="consejo-text">El aceite debe estar a 180°C antes de introducir el producto. Si no tienes termómetro, introduce un trozo pequeño de masa: si burbujea inmediatamente, está listo.</div><a href="consejos" class="consejo-link">Leer más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="consejo-card reveal" style="transition-delay:.12s"><div class="consejo-icon">❄️</div><div class="consejo-cat">Conservación</div><div class="consejo-title">Cómo conservar congelados sin perder calidad</div><div class="consejo-text">Mantén los productos entre -18°C y -22°C. Nunca los vuelvas a congelar una vez descongelados. Para mejores resultados, inmediatamente los saques del congelador fritalos.</div><a href="consejos" class="consejo-link">Leer más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="consejo-card reveal" style="transition-delay:.24s"><div class="consejo-icon">📦</div><div class="consejo-cat">Distribución</div><div class="consejo-title">Pedidos grandes: cómo manejar el inventario</div><div class="consejo-text">Rota siempre los productos por fecha (FIFO). Organiza por categoría y etiqueta con fecha de recepción. Un buen manejo evita pérdidas y maximiza tus ganancias.</div><a href="consejos" class="consejo-link">Leer más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="consejo-card reveal" style="transition-delay:.36s"><div class="consejo-icon">🥐</div><div class="consejo-cat">Hojaldrados</div><div class="consejo-title">El calor exacto para hornear producto</div><div class="consejo-text">Prepare un batido con un huevo e impregne con una brocha cada producto a hornear, un huevo alcanza aproximadamente para 20 productos.</div><a href="consejos" class="consejo-link">Leer más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="consejo-card reveal" style="transition-delay:.48s"><div class="consejo-icon">✨</div><div class="consejo-cat">Presentación</div><div class="consejo-title">Presentar fritos como un profesional</div><div class="consejo-text">Escurre el exceso de aceite por 60 segundos. Sirve inmediatamente. Un toque de perejil picado o limón transforma una fritanga ordinaria en una experiencia gastronómica.</div><a href="consejos" class="consejo-link">Leer más <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="consejo-card reveal" style="transition-delay:.6s"><div class="consejo-icon">🤝</div><div class="consejo-cat">Para negocios</div><div class="consejo-title">Cómo pertenecer a la familia aristeo</div><div class="consejo-text">Contáctanos con tu solicitud y cuéntanos el volumen estimado de compra. Te asesoramos en productos, frecuencia de pedidos y condiciones comerciales sin compromiso.</div><a href="contacto" class="consejo-link">Contáctanos <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band reveal">
+  <div class="container">
+    <h2>¿LISTO PARA DISFRUTAR DELICIAS BENDITAS?</h2>
+    <p>Familias, reuniones, eventos y negocios en Medellín y Antioquia confían en nuestro sabor y calidad certificada.</p>
+    <div class="cta-band-btns">
+      <a href="productos" class="btn btn-vino">Ver catálogo y pedir</a>
+      <a href="contacto" class="btn btn-outline">Contáctanos</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-main">Delicias Benditas</div>
+        <div class="footer-logo-sub">Tradición & Sabor · Medellín</div>
+        <p class="footer-desc">Fritos, congelados y hojaldrados artesanales para hogares, reuniones y negocios en Medellín y Antioquia. Tradición, calidad y frescura desde el año 2013.</p>
+        <div class="social-links">
+          <a href="contacto" class="social-btn" title="Facebook" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="contacto" class="social-btn" title="Instagram" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="contacto" class="social-btn" title="TikTok" aria-label="TikTok"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.75a8.26 8.26 0 004.84 1.56V6.86a4.85 4.85 0 01-1.07-.17z"/></svg></a>
+          <a href="https://wa.me/573046180514" class="social-btn" title="WhatsApp" aria-label="WhatsApp"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegación</div>
+        <ul class="footer-links">
+          <li><a href="productos?linea=congelados">Congelados</a></li>
+          <li><a href="productos?linea=fritos">Fritos y hojaldrados</a></li>
+          <li><a href="productos?linea=temporada">Por temporada</a></li>
+          <li><a href="nosotros">Nosotros</a></li>
+          <li><a href="consejos">Consejos del Cura</a></li>
+          <li><a href="productos?carrito=1">Mi carrito</a></li>
+          <li><a href="login/">Ingresar / Registrarme</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Horarios</div>
+        <div class="footer-hours-item"><span class="days">Lunes – Viernes</span><span class="time">7am – 5pm</span></div>
+        <div style="font-size:.68rem;color:rgba(255,226,120,.3);padding:4px 0 9px;border-bottom:1px solid rgba(255,226,120,.07);letter-spacing:.1em;text-transform:uppercase;font-weight:900">Jornada continua</div>
+        <div class="footer-hours-item"><span class="days">Sábados</span><span class="time">7am – 12m</span></div>
+        <div class="footer-hours-item" style="border:none"><span class="days">Domingos</span><span class="time" style="color:rgba(255,226,120,.28)">Cerrado</span></div>
+        <div style="margin-top:16px;padding:13px 15px;background:rgba(255,226,120,.06);border-radius:5px;border:1px solid rgba(255,226,120,.1)">
+          <div style="font-size:.72rem;color:var(--amarillo);font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Despacho puntual</div>
+          <div style="font-size:.78rem;color:rgba(255,226,120,.42);line-height:1.65;font-weight:300">Pedidos antes de las 4pm se despachan el mismo día.</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">Tel</div><div class="footer-contact-info"><div class="lbl">Teléfono fijo</div><div class="val">444-5046</div></div></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">WA</div><div class="footer-contact-info"><div class="lbl">Celular / WhatsApp</div><div class="val">304 618 0514</div></div></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">Dir</div><div class="footer-contact-info"><div class="lbl">Dirección</div><div class="val">Carrera 47 # 48 65 INT 803<br>Medellín, Antioquia</div></div></div>
+        <a href="https://wa.me/573046180514?text=Hola,%20me%20interesa%20conocer%20sus%20productos" class="btn btn-amarillo" style="margin-top:10px;width:100%;justify-content:center;font-size:.9rem">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy"><strong>© 2026 Delicias Benditas.</strong> <span>Todos los derechos reservados.</span></div>
+      <div class="footer-tagline">CON SABOR, CON BENDICIÓN</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileBackdrop = document.querySelector('[data-mobile-menu-backdrop]');
+function setMobileMenuOpen(open) {
+  mobileMenu.classList.toggle('open', open);
+  mobileBackdrop?.classList.toggle('open', open);
+  hamburgerBtn.classList.toggle('is-open', open);
+  navbar.classList.toggle('menu-open', open);
+  document.body.classList.toggle('menu-open', open);
+  hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  hamburgerBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
+hamburgerBtn.addEventListener('click', () => setMobileMenuOpen(!mobileMenu.classList.contains('open')));
+mobileBackdrop?.addEventListener('click', () => setMobileMenuOpen(false));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobileMenuOpen(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setMobileMenuOpen(false);
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 920) setMobileMenuOpen(false);
+});
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+const heroCarousel = document.querySelector('.hero-carousel');
+const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+let heroIndex = 0;
+let heroTimer;
+
+function setHeroSlide(nextIndex) {
+  if (!heroSlides.length) return;
+  heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+
+  heroSlides.forEach((slide, index) => {
+    const active = index === heroIndex;
+    slide.classList.toggle('is-active', active);
+    slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+}
+
+function startHeroCarousel() {
+  if (heroSlides.length < 2) return;
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 5600);
+}
+
+heroCarousel?.addEventListener('mouseenter', () => clearInterval(heroTimer));
+heroCarousel?.addEventListener('mouseleave', startHeroCarousel);
+heroCarousel?.addEventListener('focusin', () => clearInterval(heroTimer));
+heroCarousel?.addEventListener('focusout', startHeroCarousel);
+startHeroCarousel();
+
+</script>
+<a class="floating-sgs" href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener" aria-label="Certificación de Buenas Prácticas SGS GMP CO19/8656" title="Certificación SGS · Buenas Prácticas de Manufactura (CO19/8656)">
+  <img src="images/certificado.png" alt="Certificación SGS GMP CO19/8656">
+</a>
+</body>
+</html>

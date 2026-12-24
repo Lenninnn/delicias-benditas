@@ -18,8 +18,8 @@ body.pay-page { margin: 0; background: var(--crema); color: var(--texto); font: 
 .notice-box.ok { background: #e6f7ec; border-color: #1f9d55; color: #115c32; }
 .notice-box.err { background: #fde8ec; border-color: #c0243f; color: #7a1226; }
 .field { display: block; margin-bottom: 14px; font-weight: 800; font-size: .88rem; color: var(--vino); }
-.field input, .field textarea { display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid rgba(128,29,58,.38); border-radius: 10px; font: inherit; font-weight: 600; color: var(--texto); background: #fff; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--vino); box-shadow: 0 0 0 4px rgba(128,29,58,.14); }
+.field input, .field textarea, .field select { display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid rgba(128,29,58,.38); border-radius: 10px; font: inherit; font-weight: 600; color: var(--texto); background: #fff; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--vino); box-shadow: 0 0 0 4px rgba(128,29,58,.14); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .methods { display: grid; gap: 12px; }
 .method { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 16px 18px; border: 2px solid var(--borde); border-radius: 14px; cursor: pointer; background: #fff; transition: border-color .2s, background .2s; }
@@ -64,7 +64,11 @@ table.t a { color: var(--vino); font-weight: 800; }
 .inv-pay dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
 .inv-pay dt { font-weight: 800; color: #7d5260; }
 .inv-pay dd { margin: 0; font-weight: 800; }
-.inv-total { display: flex; justify-content: flex-end; gap: 24px; padding: 16px 0 0; font-size: 1.4rem; font-weight: 900; color: var(--vino); }
+.inv-subrow { display: flex; justify-content: flex-end; gap: 24px; padding: 8px 0 0; font-size: 1rem; font-weight: 700; color: #5c2a39; }
+.inv-total { display: flex; justify-content: flex-end; gap: 24px; padding: 10px 0 0; margin-top: 6px; border-top: 2px solid var(--borde); font-size: 1.4rem; font-weight: 900; color: var(--vino); }
+.method-price { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-style: normal; font-size: .82rem; font-weight: 900; background: #fff3cd; color: var(--vino); }
+.method-price.free { background: #e6f7ec; color: #115c32; }
+.pickup-info { padding: 13px 16px; margin-bottom: 14px; border-radius: 12px; background: #e6f7ec; border: 1.5px solid #1f9d55; color: #115c32; font-size: .92rem; font-weight: 700; }
 .inv-foot { margin-top: 26px; padding-top: 16px; border-top: 2px dotted var(--borde); text-align: center; color: #5c2a39; font-weight: 700; }
 .inv-foot strong { color: var(--vino); letter-spacing: .08em; }
 .timeline { list-style: none; margin: 0; padding: 0; }

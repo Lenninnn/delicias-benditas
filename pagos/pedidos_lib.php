@@ -18,6 +18,24 @@ const PEDIDO_ESTADOS_PAGO = [
     'pendiente' => 'Pendiente', 'por_verificar' => 'Por verificar', 'pagado' => 'Pagado',
     'rechazado' => 'Rechazado', 'anulado' => 'Anulado',
 ];
+const PEDIDO_COSTO_DOMICILIO = 11900;
+const PEDIDO_DIR_RECOGER = 'Recoger en punto (Carrera 47 # 48-65 INT 803, Medellín)';
+const PEDIDO_TIPOS_DOC = [
+    'CC' => 'Cédula de ciudadanía',
+    'CE' => 'Cédula de extranjería',
+    'TI' => 'Tarjeta de identidad',
+    'PP' => 'Pasaporte',
+    'NIT' => 'NIT',
+];
+
+function pedido_costo_envio(array $pedido): int {
+    return max(0, (int)($pedido['total'] ?? 0) - (int)($pedido['subtotal'] ?? 0));
+}
+
+function pedido_es_recoger(array $pedido): bool {
+    return pedido_costo_envio($pedido) === 0
+        && stripos((string)($pedido['direccion_entrega'] ?? ''), 'Recoger en punto') === 0;
+}
 
 /** Conexión con la hora de la base fija en UTC: así las fechas se guardan y se leen siempre igual. */
 function pedido_db(): mysqli {
@@ -130,6 +148,8 @@ function pedido_crear(mysqli $conn, array $cliente, array $lineas, string $metod
     if (!isset(PEDIDO_METODOS[$metodo])) throw new InvalidArgumentException('Método de pago inválido.');
     $subtotal = 0;
     foreach ($lineas as $l) $subtotal += $l['producto']['precio'] * $l['cantidad'];
+    $modalidad = (($datos['modalidad_entrega'] ?? 'domicilio') === 'recoger') ? 'recoger' : 'domicilio';
+    $costoEnvio = $modalidad === 'domicilio' ? PEDIDO_COSTO_DOMICILIO : 0;
     $nombre = trim(implode(' ', array_filter([$cliente['primer_nombre'] ?? '', $cliente['segundo_nombre'] ?? '',
         $cliente['primer_apellido'] ?? '', $cliente['segundo_apellido'] ?? ''])));
     $estadoPago = $metodo === 'transferencia' ? 'por_verificar' : 'pendiente';
@@ -143,10 +163,13 @@ function pedido_crear(mysqli $conn, array $cliente, array $lineas, string $metod
              fecha_entrega_estimada, notas_cliente)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $cid = !empty($cliente['id']) ? (int)$cliente['id'] : null; // null = compra como invitado
-        $doc = (string)($cliente['documento'] ?? ''); $correo = (string)$cliente['correo'];
-        $tel = $datos['telefono']; $dir = $datos['direccion']; $ciu = $datos['ciudad'];
+        $doc = trim((string)($datos['documento'] ?? ($cliente['documento'] ?? '')));
+        $correo = (string)$cliente['correo'];
+        $tel = $datos['telefono'];
+        $dir = $modalidad === 'recoger' ? PEDIDO_DIR_RECOGER : $datos['direccion'];
+        $ciu = $modalidad === 'recoger' ? 'Medellín' : $datos['ciudad'];
         $notas = $datos['notas'];
-        $total = $subtotal;
+        $total = $subtotal + $costoEnvio;
         $stmt->bind_param('sissssssssiisss', $numero, $cid, $nombre, $doc, $correo, $tel, $dir, $ciu,
             $metodo, $estadoPago, $subtotal, $total, $entrega['tipo'], $entrega['fecha'], $notas);
         $stmt->execute();
@@ -159,7 +182,10 @@ function pedido_crear(mysqli $conn, array $cliente, array $lineas, string $metod
             $ins->bind_param('issssiii', $pedidoId, $p['id'], $p['nombre'], $p['linea'], $p['unidades'], $q, $p['precio'], $sub);
             $ins->execute();
         }
-        pedido_historial($conn, $pedidoId, 'recibido', $estadoPago, 'Pedido creado por el cliente (' . PEDIDO_METODOS[$metodo] . ').');
+        $modalidadNota = $modalidad === 'domicilio'
+            ? ('Domicilio +' . pedido_cop($costoEnvio))
+            : 'Pasar a recoger en punto';
+        pedido_historial($conn, $pedidoId, 'recibido', $estadoPago, 'Pedido creado por el cliente (' . PEDIDO_METODOS[$metodo] . ' · ' . $modalidadNota . ').');
         $conn->commit();
     } catch (Throwable $e) {
         $conn->rollback();
@@ -305,6 +331,12 @@ function pedido_notificar_admin(mysqli $conn, string $numeroFactura, string $mot
         $estadoPagoClave = (string)($pedido['estado_pago'] ?? 'pendiente');
         $estadoPagoTxt = PEDIDO_ESTADOS_PAGO[$estadoPagoClave] ?? $estadoPagoClave;
         $totalTxt = pedido_cop((int)$pedido['total']);
+        $subtotalTxt = pedido_cop((int)$pedido['subtotal']);
+        $costoEnvio = pedido_costo_envio($pedido);
+        $esRecoger = pedido_es_recoger($pedido);
+        $modalidadTxt = $esRecoger
+            ? 'Pasar a recoger en punto ($0 COP)'
+            : ($costoEnvio > 0 ? ('Domicilio (+' . pedido_cop($costoEnvio) . ')') : 'Domicilio');
         $clienteNombre = (string)($pedido['cliente_nombre'] ?? 'Cliente');
         $clienteCorreo = (string)($pedido['cliente_correo'] ?? '');
         $clienteTel = (string)($pedido['cliente_telefono'] ?? '');
@@ -368,6 +400,7 @@ function pedido_notificar_admin(mysqli $conn, string $numeroFactura, string $mot
             . $docHtml
             . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Teléfono:</strong></td><td style="padding:6px 0;color:#3a1d27">' . $telHtml . '</td></tr>'
             . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Correo:</strong></td><td style="padding:6px 0;color:#3a1d27">' . pedido_h($clienteCorreo) . '</td></tr>'
+            . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Modalidad:</strong></td><td style="padding:6px 0;color:#801D3A;font-weight:700">' . pedido_h($modalidadTxt) . '</td></tr>'
             . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Dirección:</strong></td><td style="padding:6px 0;color:#3a1d27">' . pedido_h($pedido['direccion_entrega']) . ' — ' . pedido_h($pedido['ciudad_entrega']) . '</td></tr>'
             . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Entrega est.:</strong></td><td style="padding:6px 0;color:#3a1d27">' . pedido_h($fechaEntrega) . '</td></tr>'
             . '<tr><td style="padding:6px 0;color:#7a5360"><strong>Fecha pedido:</strong></td><td style="padding:6px 0;color:#3a1d27">' . pedido_h($fechaCreado) . '</td></tr>'
@@ -381,8 +414,13 @@ function pedido_notificar_admin(mysqli $conn, string $numeroFactura, string $mot
             . '<th style="padding:10px 8px;text-align:right">Unitario</th>'
             . '<th style="padding:10px 8px;text-align:right">Subtotal</th>'
             . '</tr></thead><tbody>' . $filasItems . '</tbody>'
-            . '<tfoot><tr><td colspan="3" style="padding:12px 8px;text-align:right;font-weight:900;color:#3a1d27">TOTAL</td>'
-            . '<td style="padding:12px 8px;text-align:right;font-weight:900;font-size:16px;color:#801D3A">' . pedido_h($totalTxt) . '</td></tr></tfoot>'
+            . '<tfoot>'
+            . '<tr><td colspan="3" style="padding:10px 8px 4px;text-align:right;color:#7a5360">Subtotal productos</td>'
+            . '<td style="padding:10px 8px 4px;text-align:right;color:#3a1d27">' . pedido_h($subtotalTxt) . '</td></tr>'
+            . '<tr><td colspan="3" style="padding:4px 8px 10px;text-align:right;color:#7a5360">' . ($esRecoger ? 'Pasar a recoger en punto' : 'Domicilio') . '</td>'
+            . '<td style="padding:4px 8px 10px;text-align:right;color:#3a1d27">' . ($costoEnvio > 0 ? pedido_h(pedido_cop($costoEnvio)) : '$0 COP') . '</td></tr>'
+            . '<tr><td colspan="3" style="padding:12px 8px;border-top:2px solid #801D3A;text-align:right;font-weight:900;color:#3a1d27">TOTAL</td>'
+            . '<td style="padding:12px 8px;border-top:2px solid #801D3A;text-align:right;font-weight:900;font-size:16px;color:#801D3A">' . pedido_h($totalTxt) . '</td></tr></tfoot>'
             . '</table>'
             . '<div style="margin-top:24px;text-align:center">'
             . '<a href="' . pedido_h($adminUrl) . '" style="display:inline-block;padding:12px 24px;border-radius:8px;background:#801D3A;color:#ffffff;font-weight:900;text-decoration:none;font-size:14px">Abrir pedido en el panel admin →</a>'

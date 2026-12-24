@@ -37,6 +37,11 @@ if (!$esAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '
             $items[] = ['id' => $it['producto_id'], 'nombre' => $it['nombre'], 'precio' => (int)$it['precio_unitario'],
                 'cantidad' => (int)$it['cantidad'], 'subtotal' => (int)$it['subtotal']];
         }
+        $costoEnvioRetry = pedido_costo_envio($p);
+        if ($costoEnvioRetry > 0) {
+            $items[] = ['id' => 'envio-domicilio', 'nombre' => 'Envío a domicilio', 'precio' => $costoEnvioRetry,
+                'cantidad' => 1, 'subtotal' => $costoEnvioRetry];
+        }
         wompi_start(['payment_ref' => $ref, 'total' => (int)$p['total'], 'items' => $items]);
     }
     $aviso = 'No se pudo iniciar el pago en línea para esta factura.';
@@ -44,6 +49,9 @@ if (!$esAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '
 
 $esNuevo = isset($_GET['nuevo']);
 $entregaTxt = $p['tipo_entrega'] === 'mismo_dia' ? 'Mismo día' : 'Siguiente día hábil';
+$costoEnvio = pedido_costo_envio($p);
+$esRecoger = pedido_es_recoger($p);
+$modalidadTxt = $esRecoger ? 'Pasar a recoger en punto ($0 COP)' : ($costoEnvio > 0 ? 'Envío a domicilio (+' . pedido_cop($costoEnvio) . ')' : 'Envío a domicilio');
 $wa = 'https://wa.me/573046180514?text=' . rawurlencode('Hola, te escribo por mi pedido ' . $p['numero_factura']);
 ?>
 <!DOCTYPE html>
@@ -51,7 +59,7 @@ $wa = 'https://wa.me/573046180514?text=' . rawurlencode('Hola, te escribo por mi
 <title>Factura <?= pedido_h($p['numero_factura']) ?> | Delicias Benditas</title>
 <link rel="icon" href="../images/favicon.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pagos.css?v=1"></head>
+<link rel="stylesheet" href="pagos.css?v=4"></head>
 <body class="pay-page">
 <header class="pay-top"><div class="pay-top-in">
     <a href="../"><img src="../images/delicias-benditas-logo-500.png" alt="Delicias Benditas"></a>
@@ -90,6 +98,7 @@ $wa = 'https://wa.me/573046180514?text=' . rawurlencode('Hola, te escribo por mi
                 <p><?= pedido_h($p['cliente_correo']) ?></p>
                 <?php if ($p['cliente_telefono']): ?><p>Tel: <?= pedido_h($p['cliente_telefono']) ?></p><?php endif; ?></div>
             <div class="inv-box"><h3>Entrega</h3>
+                <p><strong><?= pedido_h($modalidadTxt) ?></strong></p>
                 <p><?= pedido_h($p['direccion_entrega']) ?>, <?= pedido_h($p['ciudad_entrega']) ?></p>
                 <p><?= pedido_h($entregaTxt) ?> · <?= pedido_h(pedido_fecha($p['fecha_entrega_estimada'] ? $p['fecha_entrega_estimada'] . ' 12:00:00' : null, false)) ?></p>
                 <p>Pedido: <span class="pill <?= pedido_h($p['estado_pedido']) ?>"><?= pedido_h(PEDIDO_ESTADOS[$p['estado_pedido']] ?? $p['estado_pedido']) ?></span>
@@ -107,6 +116,8 @@ $wa = 'https://wa.me/573046180514?text=' . rawurlencode('Hola, te escribo por mi
             <?php endforeach; ?>
             </tbody>
         </table>
+        <div class="inv-subrow"><span>Subtotal productos</span><span><?= pedido_h(pedido_cop((int)$p['subtotal'])) ?></span></div>
+        <div class="inv-subrow"><span><?= $esRecoger ? 'Pasar a recoger en punto' : 'Domicilio' ?></span><span><?= $costoEnvio > 0 ? pedido_h(pedido_cop($costoEnvio)) : '$0 COP' ?></span></div>
         <div class="inv-total"><span>Total</span><span><?= pedido_h(pedido_cop((int)$p['total'])) ?></span></div>
 
         <div class="inv-pay">

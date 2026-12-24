@@ -10,7 +10,7 @@ $invitado = $clienteId === 0;
 $conn = pedido_db();
 $cliente = null;
 if (!$invitado) {
-    $stmt = $conn->prepare('SELECT * FROM clientes WHERE id = ? AND estado = "activo"');
+    $stmt = $conn->prepare("SELECT * FROM clientes WHERE id = ? AND estado = 'activo'");
     $stmt->bind_param('i', $clienteId);
     $stmt->execute();
     $cliente = $stmt->get_result()->fetch_assoc();
@@ -43,15 +43,28 @@ $wompiOk = (bool)wompi_config();
 $total = 0;
 foreach ($lineas as $l) $total += $l['producto']['precio'] * $l['cantidad'];
 
+$docTipoDefault = 'CC';
+$docNumDefault = '';
+if (!empty($cliente['documento'])) {
+    $docRaw = trim((string)$cliente['documento']);
+    if (preg_match('/^(CC|CE|TI|PP|NIT)\s+(.+)$/i', $docRaw, $dm)) {
+        $docTipoDefault = strtoupper($dm[1]);
+        $docNumDefault = trim($dm[2]);
+    } else {
+        $docNumDefault = $docRaw;
+    }
+}
+
 $error = '';
 $vals = [
     'telefono' => (string)($cliente['telefono'] ?? ''), 'direccion' => (string)($cliente['direccion'] ?? ''),
     'ciudad' => (string)($cliente['ciudad'] ?? ''), 'notas' => '', 'metodo' => '', 'nombre' => '', 'correo' => '',
+    'modalidad_entrega' => 'domicilio', 'tipo_documento' => $docTipoDefault, 'numero_documento' => $docNumDefault,
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $lineas) {
     verify_auth_form();
-    foreach (['telefono', 'direccion', 'ciudad', 'notas', 'metodo', 'nombre', 'correo'] as $k) {
+    foreach (['telefono', 'direccion', 'ciudad', 'notas', 'metodo', 'nombre', 'correo', 'modalidad_entrega', 'tipo_documento', 'numero_documento'] as $k) {
         $v = $_POST[$k] ?? '';
         $vals[$k] = is_string($v) ? trim($v) : '';
     }
@@ -59,31 +72,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $lineas) {
     $vals['direccion'] = mb_substr($vals['direccion'], 0, 255);
     $vals['ciudad'] = mb_substr($vals['ciudad'], 0, 100);
     $vals['notas'] = mb_substr($vals['notas'], 0, 500);
-
     $vals['nombre'] = mb_substr($vals['nombre'], 0, 120);
     $vals['correo'] = mb_substr($vals['correo'], 0, 160);
+    $vals['tipo_documento'] = strtoupper($vals['tipo_documento']);
+    $vals['numero_documento'] = mb_substr($vals['numero_documento'], 0, 40);
+
+    $esRecoger = $vals['modalidad_entrega'] === 'recoger';
 
     if ($invitado && mb_strlen($vals['nombre']) < 3) {
         $error = 'Escribe tu nombre completo.';
     } elseif ($invitado && !filter_var($vals['correo'], FILTER_VALIDATE_EMAIL)) {
         $error = 'Escribe un correo válido para enviarte los datos de tu pedido.';
+    } elseif (!in_array($vals['modalidad_entrega'], ['domicilio', 'recoger'], true)) {
+        $error = 'Elige si deseas envío a domicilio o pasar a recoger.';
+    } elseif (!isset(PEDIDO_TIPOS_DOC[$vals['tipo_documento']])) {
+        $error = 'Selecciona un tipo de documento válido.';
+    } elseif (!preg_match('/^[A-Za-z0-9.\-]{5,30}$/', $vals['numero_documento'])) {
+        $error = 'Escribe un número de documento válido (entre 5 y 30 caracteres).';
     } elseif (!isset(PEDIDO_METODOS[$vals['metodo']])) {
         $error = 'Elige un método de pago.';
     } elseif ($vals['metodo'] === 'wompi' && !$wompiOk) {
         $error = 'El pago en línea no está disponible por ahora. Elige otro método.';
     } elseif (!preg_match('/^[0-9 +()-]{7,30}$/', $vals['telefono'])) {
         $error = 'Escribe un teléfono o WhatsApp válido.';
-    } elseif (mb_strlen($vals['direccion']) < 6 || $vals['ciudad'] === '') {
-        $error = 'Completa la dirección y la ciudad de entrega.';
+    } elseif (!$esRecoger && (mb_strlen($vals['direccion']) < 6 || $vals['ciudad'] === '')) {
+        $error = 'Completa la dirección y la ciudad de entrega para el domicilio.';
     } else {
         try {
+            $documentoCompleto = $vals['tipo_documento'] . ' ' . $vals['numero_documento'];
+            $vals['documento'] = $documentoCompleto;
+            $costoEnvio = $esRecoger ? 0 : PEDIDO_COSTO_DOMICILIO;
+            $totalFinal = $total + $costoEnvio;
+
             if ($invitado) {
-                $quien = ['id' => null, 'primer_nombre' => $vals['nombre'], 'documento' => '', 'correo' => $vals['correo']];
+                $quien = ['id' => null, 'primer_nombre' => $vals['nombre'], 'documento' => $documentoCompleto, 'correo' => $vals['correo']];
             } else {
-                // Se guardan los datos de contacto para próximos pedidos.
-                $up = $conn->prepare('UPDATE clientes SET telefono=?, direccion=?, ciudad=? WHERE id=?');
-                $up->bind_param('sssi', $vals['telefono'], $vals['direccion'], $vals['ciudad'], $clienteId);
-                $up->execute();
+                // Se guardan los datos de contacto para próximos pedidos (sin pisar la dirección si solo pasa a recoger).
+                try {
+                    if ($esRecoger) {
+                        $up = $conn->prepare("UPDATE clientes SET telefono=?, documento=IF(documento IS NULL OR documento='', ?, documento) WHERE id=?");
+                        $up->bind_param('ssi', $vals['telefono'], $documentoCompleto, $clienteId);
+                    } else {
+                        $up = $conn->prepare("UPDATE clientes SET telefono=?, direccion=?, ciudad=?, documento=IF(documento IS NULL OR documento='', ?, documento) WHERE id=?");
+                        $up->bind_param('ssssi', $vals['telefono'], $vals['direccion'], $vals['ciudad'], $documentoCompleto, $clienteId);
+                    }
+                    $up->execute();
+                } catch (Throwable $e) {
+                    error_log('Checkout actualizar perfil cliente: ' . $e->getMessage());
+                }
                 $quien = $cliente;
             }
 
@@ -104,7 +140,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $lineas) {
                         'precio' => $l['producto']['precio'], 'cantidad' => $l['cantidad'],
                         'subtotal' => $l['producto']['precio'] * $l['cantidad']];
                 }
-                wompi_start(['payment_ref' => $ref, 'total' => $total, 'items' => $items]);
+                if ($costoEnvio > 0) {
+                    $items[] = ['id' => 'envio-domicilio', 'nombre' => 'Envío a domicilio',
+                        'precio' => $costoEnvio, 'cantidad' => 1, 'subtotal' => $costoEnvio];
+                }
+                wompi_start(['payment_ref' => $ref, 'total' => $totalFinal, 'items' => $items]);
             }
             pedido_notificar_admin($conn, $numero, 'nuevo');
             header('Location: factura?nuevo=1&n=' . rawurlencode($numero), true, 303);
@@ -116,6 +156,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $lineas) {
     }
 }
 $metodoSel = $vals['metodo'];
+$modalidadSel = $vals['modalidad_entrega'] === 'recoger' ? 'recoger' : 'domicilio';
+$costoEnvioVista = $modalidadSel === 'domicilio' ? PEDIDO_COSTO_DOMICILIO : 0;
+$totalVista = $total + $costoEnvioVista;
 $clienteFlash = null;
 if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['cliente_flash'])) {
     $clienteFlash = $_SESSION['cliente_flash'];
@@ -132,7 +175,7 @@ if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['clie
 <title>Finalizar pedido | Delicias Benditas</title>
 <link rel="icon" href="../images/favicon.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pagos.css?v=3"></head>
+<link rel="stylesheet" href="pagos.css?v=4"></head>
 <body class="pay-page">
 <header class="pay-top"><div class="pay-top-in">
     <a href="../"><img src="../images/delicias-benditas-logo-500.png" alt="Delicias Benditas"></a>
@@ -206,9 +249,24 @@ if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['clie
     <small>Tu carrito se conserva y vuelves aquí al terminar.</small>
 </section>
 <?php endif; ?>
-<form method="post" class="pay-grid" autocomplete="on">
+<form method="post" class="pay-grid" autocomplete="on" id="checkoutForm" data-subtotal="<?= (int)$total ?>" data-domicilio="<?= (int)PEDIDO_COSTO_DOMICILIO ?>">
 <input type="hidden" name="auth_token" value="<?= auth_form_token() ?>">
 <div>
+    <section class="card"><h2>¿Cómo quieres recibir tu pedido?</h2>
+        <div class="methods">
+            <label class="method">
+                <input type="radio" name="modalidad_entrega" value="domicilio" <?= $modalidadSel === 'domicilio' ? 'checked' : '' ?> required>
+                <strong>Envío a domicilio <em class="method-price">+<?= pedido_h(pedido_cop(PEDIDO_COSTO_DOMICILIO)) ?></em></strong>
+                <span>Te llevamos el pedido hasta tu dirección. El costo del domicilio se suma al total.</span>
+            </label>
+            <label class="method">
+                <input type="radio" name="modalidad_entrega" value="recoger" <?= $modalidadSel === 'recoger' ? 'checked' : '' ?> required>
+                <strong>Pasar a recoger en punto <em class="method-price free">Gratis · $0 COP</em></strong>
+                <span>Recoge tu pedido sin costo adicional en Carrera 47 # 48-65 INT 803, Medellín (Lun–Vie 7am–5pm · Sáb 7am–12m).</span>
+            </label>
+        </div>
+    </section>
+
     <section class="card"><h2>Datos de entrega</h2>
         <?php if ($invitado): ?>
         <div class="two">
@@ -217,10 +275,25 @@ if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['clie
         </div>
         <?php endif; ?>
         <div class="two">
-            <label class="field">Teléfono / WhatsApp<input name="telefono" required maxlength="30" value="<?= pedido_h($vals['telefono']) ?>" autocomplete="tel"></label>
-            <label class="field">Ciudad<input name="ciudad" required maxlength="100" value="<?= pedido_h($vals['ciudad']) ?>" autocomplete="address-level2"></label>
+            <label class="field">Tipo de documento
+                <select name="tipo_documento" required>
+                    <?php foreach (PEDIDO_TIPOS_DOC as $docKey => $docLabel): ?>
+                        <option value="<?= pedido_h($docKey) ?>" <?= $vals['tipo_documento'] === $docKey ? 'selected' : '' ?>><?= pedido_h($docLabel) ?> (<?= pedido_h($docKey) ?>)</option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label class="field">Número de documento<input name="numero_documento" required maxlength="30" pattern="[A-Za-z0-9.\-]{5,30}" value="<?= pedido_h($vals['numero_documento']) ?>" placeholder="Ej: 1027800067"></label>
         </div>
-        <label class="field">Dirección de entrega<input name="direccion" required maxlength="255" value="<?= pedido_h($vals['direccion']) ?>" autocomplete="street-address" placeholder="Calle / carrera, número, barrio, indicaciones"></label>
+        <div class="two">
+            <label class="field">Teléfono / WhatsApp<input name="telefono" required maxlength="30" value="<?= pedido_h($vals['telefono']) ?>" autocomplete="tel"></label>
+            <label class="field" data-domicilio-field <?= $modalidadSel === 'recoger' ? 'hidden' : '' ?>>Ciudad<input name="ciudad" <?= $modalidadSel === 'domicilio' ? 'required' : '' ?> maxlength="100" value="<?= pedido_h($vals['ciudad']) ?>" autocomplete="address-level2" placeholder="Ej: Medellín"></label>
+        </div>
+        <div data-domicilio-field <?= $modalidadSel === 'recoger' ? 'hidden' : '' ?>>
+            <label class="field">Dirección de entrega<input name="direccion" <?= $modalidadSel === 'domicilio' ? 'required' : '' ?> maxlength="255" value="<?= pedido_h($vals['direccion']) ?>" autocomplete="street-address" placeholder="Calle / carrera, número, barrio, indicaciones"></label>
+        </div>
+        <div class="pickup-info" data-recoger-info <?= $modalidadSel === 'recoger' ? '' : 'hidden' ?>>
+            <strong>📍 Punto de recogida sin costo:</strong> Carrera 47 # 48-65 INT 803, Medellín · Horario: Lunes a viernes 7am – 5pm · Sábados 7am – 12m.
+        </div>
         <label class="field">Notas para tu pedido (opcional)<textarea name="notas" rows="2" maxlength="500"><?= pedido_h($vals['notas']) ?></textarea></label>
     </section>
 
@@ -239,7 +312,7 @@ if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['clie
             <label class="method">
                 <input type="radio" name="metodo" value="contraentrega" <?= $metodoSel === 'contraentrega' ? 'checked' : '' ?> required>
                 <strong>Contraentrega (efectivo)</strong>
-                <span>Pagas en efectivo cuando recibes tu pedido.</span>
+                <span>Pagas en efectivo cuando recibes o recoges tu pedido.</span>
             </label>
         </div>
     </section>
@@ -247,11 +320,45 @@ if (!$invitado && !empty($_SESSION['cliente_flash']) && is_array($_SESSION['clie
 
 <aside>
     <section class="card"><h2>Confirmar</h2>
-        <div class="sum-total"><span>Total a pagar</span><span><?= pedido_h(pedido_cop($total)) ?></span></div>
+        <div class="sum-row"><span>Subtotal productos</span><span><?= pedido_h(pedido_cop($total)) ?></span></div>
+        <div class="sum-row"><span data-envio-label><?= $modalidadSel === 'domicilio' ? 'Domicilio' : 'Pasar a recoger' ?></span><strong data-envio-valor><?= $costoEnvioVista > 0 ? ('+' . pedido_h(pedido_cop($costoEnvioVista))) : '$0 COP' ?></strong></div>
+        <div class="sum-total"><span>Total a pagar</span><span data-total-final><?= pedido_h(pedido_cop($totalVista)) ?></span></div>
         <button class="btn-pay" type="submit">Confirmar pedido</button>
         <p style="font-size:.82rem;color:#7d5260;margin:12px 0 0">Al confirmar se genera tu factura con número único. Podrás consultarla siempre en «Mis pedidos».</p>
     </section>
 </aside>
 </form>
+<script>
+(() => {
+  const form = document.getElementById('checkoutForm');
+  if (!form) return;
+  const subtotal = Number(form.dataset.subtotal || 0);
+  const costoDomicilio = Number(form.dataset.domicilio || 11900);
+  const radios = form.querySelectorAll('input[name="modalidad_entrega"]');
+  const domFields = form.querySelectorAll('[data-domicilio-field]');
+  const recogerInfo = form.querySelector('[data-recoger-info]');
+  const envioLabel = form.querySelector('[data-envio-label]');
+  const envioValor = form.querySelector('[data-envio-valor]');
+  const totalFinal = form.querySelector('[data-total-final]');
+  const fmt = (n) => '$' + n.toLocaleString('es-CO') + ' COP';
+
+  const syncModalidad = () => {
+    const sel = form.querySelector('input[name="modalidad_entrega"]:checked')?.value || 'domicilio';
+    const recoger = sel === 'recoger';
+    domFields.forEach((box) => {
+      box.hidden = recoger;
+      box.querySelectorAll('input').forEach((inp) => { inp.required = !recoger; });
+    });
+    if (recogerInfo) recogerInfo.hidden = !recoger;
+    const envio = recoger ? 0 : costoDomicilio;
+    if (envioLabel) envioLabel.textContent = recoger ? 'Pasar a recoger' : 'Domicilio';
+    if (envioValor) envioValor.textContent = envio > 0 ? ('+' + fmt(envio)) : '$0 COP';
+    if (totalFinal) totalFinal.textContent = fmt(subtotal + envio);
+  };
+
+  radios.forEach((r) => r.addEventListener('change', syncModalidad));
+  syncModalidad();
+})();
+</script>
 <?php endif; ?>
 </main></body></html>

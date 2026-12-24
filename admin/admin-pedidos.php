@@ -63,9 +63,13 @@ if (is_string($numero) && preg_match('/^DB-\d{4}-\d{6}$/D', $numero)) {
         <a class="btn alt" href="../pagos/factura?n=<?= rawurlencode($p['numero_factura']) ?>" target="_blank">Ver / imprimir factura</a>
     </form></section>
     <section class="card"><h2>Resumen</h2>
+        <?php $costoEnvioAdm = pedido_costo_envio($p); $esRecogerAdm = pedido_es_recoger($p); ?>
+        <p><strong>Documento:</strong> <?= pedido_h($p['cliente_documento'] ?: '—') ?></p>
         <p><strong>Método:</strong> <?= pedido_h(PEDIDO_METODOS[$p['metodo_pago']] ?? '') ?></p>
+        <p><strong>Modalidad:</strong> <?= $esRecogerAdm ? 'Pasar a recoger en punto ($0 COP)' : ($costoEnvioAdm > 0 ? ('Domicilio (+' . pedido_h(pedido_cop($costoEnvioAdm)) . ')') : 'Domicilio') ?></p>
         <p><strong>Pedido:</strong> <span class="pill <?= pedido_h($p['estado_pedido']) ?>"><?= pedido_h(PEDIDO_ESTADOS[$p['estado_pedido']]) ?></span>
            <strong>Pago:</strong> <span class="pill <?= pedido_h($p['estado_pago']) ?>"><?= pedido_h(PEDIDO_ESTADOS_PAGO[$p['estado_pago']]) ?></span></p>
+        <p><strong>Subtotal productos:</strong> <?= pedido_h(pedido_cop((int)$p['subtotal'])) ?> · <strong>Domicilio:</strong> <?= $costoEnvioAdm > 0 ? pedido_h(pedido_cop($costoEnvioAdm)) : '$0 COP' ?></p>
         <p><strong>Total:</strong> <?= pedido_h(pedido_cop((int)$p['total'])) ?></p>
         <p><strong>Entrega:</strong> <?= $p['tipo_entrega'] === 'mismo_dia' ? 'Mismo día' : 'Siguiente día hábil' ?> · <?= pedido_h(pedido_fecha($p['fecha_entrega_estimada'] ? $p['fecha_entrega_estimada'] . ' 12:00:00' : null, false)) ?></p>
         <p><strong>Dirección:</strong> <?= pedido_h($p['direccion_entrega']) ?>, <?= pedido_h($p['ciudad_entrega']) ?></p>
